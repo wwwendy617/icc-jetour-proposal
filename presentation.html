@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>捷途营销智能矩阵账号孵化 · 技术提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700;900&family=Inter:wght@300;400;500;600;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F0EDE6;
+    --paper-deep: #E4E0D6;
+    --ink: #0A0A0A;
+    --ink-soft: #2A2A2A;
+    --ink-mute: #52504B;
+    --ink-faint: #7A756D;
+    --line: #D6D0C2;
+    --accent: #1B3D6F;
+    --accent-deep: #0F2847;
+    --accent-soft: rgba(27,61,111,0.08);
+    --accent-light: rgba(27,61,111,0.15);
+    --crisis: #B5121B;
+    --gold: #9C7A2A;
+    --trust-high: #1B6F4A;
+    --trust-mid: #1B3D6F;
+    --trust-base: #5C4B8A;
+
+    --sans-cn: "Noto Sans SC", "PingFang SC", sans-serif;
+    --serif-cn: "Noto Serif SC", "Songti SC", serif;
+    --sans-en: "Inter", -apple-system, sans-serif;
+    --display-en: "Archivo Black", "Inter", sans-serif;
+
+    --gap-xs: 6px;
+    --gap-s: 12px;
+    --gap-m: 20px;
+    --gap-l: 32px;
+    --gap-xl: 48px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans-cn);
+    font-feature-settings: "tnum", "kern";
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    pointer-events: none; z-index: 1;
+  }
+
+  /* ════════ Deck ════════ */
+  .deck {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    position: relative; z-index: 2;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+
+  .slide {
+    height: 100vh; width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+    padding: 7vh 7vw 6vh;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "head" "body" "foot";
+    row-gap: 3.6vh;
+  }
+  .slide-head { grid-area: head; }
+  .slide-body { grid-area: body; min-height: 0; display: flex; flex-direction: column; }
+  .slide-foot { grid-area: foot; }
+
+  .slide.center {
+    grid-template-rows: 1fr;
+    grid-template-areas: "body";
+    align-items: center;
+    justify-items: center;
+  }
+
+  /* ════════ Dark Tech Slide ════════ */
+  .slide.dark { background: #0C0C10; }
+  .slide.dark::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,67,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,67,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .slide.dark .eyebrow { color: #D4A843; }
+  .slide.dark .h-large { color: #F0EDE6; }
+  .slide.dark .accent-blue { color: #D4A843; }
+  .slide.dark .foot-bar { border-top-color: rgba(255,255,255,0.1); }
+  .slide.dark .foot-quote { color: rgba(240,237,230,0.65); }
+  .slide.dark .section-num { color: rgba(212,168,67,0.25); letter-spacing: 0.25em; }
+  .slide.dark .section-label { color: #F0EDE6; font-size: clamp(48px, 5.5vw, 72px); }
+  .slide.dark .section-desc { color: rgba(255,255,255,0.6); font-size: 16px; line-height: 1.8; }
+  /* Dark: Pipeline */
+  .slide.dark .flow-step { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); color: rgba(240,237,230,0.95); }
+  .slide.dark .flow-step .fs-desc { color: rgba(255,255,255,0.5); }
+  .slide.dark .flow-step::after { color: var(--gold); }
+  .slide.dark .flow-step.highlight { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .slide.dark .flow-step.highlight .fs-desc { color: rgba(242,237,226,0.8); }
+  .slide.dark .engine-demo { border-color: rgba(212,168,67,0.2); background: rgba(212,168,67,0.05); }
+  .slide.dark .engine-demo .ed-title { color: var(--gold); }
+  .slide.dark .demo-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+  .slide.dark .demo-card .dm-title { color: rgba(240,237,230,0.95); }
+  .slide.dark .demo-card .dm-body { color: rgba(255,255,255,0.5); }
+  .slide.dark .engine-stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+  /* Dark: Funnel & Showcase */
+  .slide.dark .funnel-card { background: rgba(255,255,255,0.06); }
+  .slide.dark .showcase-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+  .slide.dark .showcase-card .sc-preview { background: rgba(0,0,0,0.4); border-bottom-color: rgba(255,255,255,0.06); }
+  .slide.dark .showcase-card .sc-title { color: rgba(240,237,230,0.95); }
+  .slide.dark .showcase-card .sc-desc { color: rgba(255,255,255,0.5); }
+  .slide.dark .showcase-card .sc-type { color: var(--gold); }
+  /* Dark: Dashboard */
+  .slide.dark .dash-frame { box-shadow: 0 4px 32px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.1); }
+  /* ── Dark: Part 2 全组件覆写 ── */
+  /* Funnel cards */
+  .slide.dark .funnel-card {
+    background: rgba(255,255,255,0.05); color: var(--paper);
+    border: 1px solid rgba(212,168,67,0.15); border-left: 4px solid #D4A843;
+  }
+  .slide.dark .funnel-stage { color: #D4A843; }
+  .slide.dark .funnel-title { color: #F0EDE6; font-size: clamp(18px, 1.6vw, 24px); }
+  .slide.dark .funnel-desc { color: rgba(255,255,255,0.65); }
+  /* Budget table */
+  .slide.dark .bt-cell { background: rgba(212,168,67,0.08); border-top: 3px solid #D4A843; }
+  .slide.dark .bt-pct { color: #D4A843; }
+  .slide.dark .bt-name { color: #F0EDE6; }
+  .slide.dark .bt-desc { color: rgba(255,255,255,0.55); }
+  /* ── Dark Part 2: 统一金色主 accent ── */
+  /* Team cards */
+  /* (team-card legacy removed — using .team-pyramid / .tm2 now) */
+  /* Value cards */
+  .slide.dark .value-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,168,67,0.1);
+  }
+  .slide.dark .value-tag { color: #D4A843; }
+  .slide.dark .value-title { color: #F0EDE6; }
+  .slide.dark .value-desc { color: rgba(255,255,255,0.65); }
+  .slide.dark .collab-pool { border-top-color: rgba(255,255,255,0.1); }
+  .slide.dark .collab-pill {
+    background: rgba(212,168,67,0.08);
+    border: 1px solid rgba(212,168,67,0.2);
+    color: rgba(240,237,230,0.85);
+  }
+  /* Closing */
+  .slide.dark .closing-timeline { color: rgba(255,255,255,0.55); }
+  .slide.dark .closing-timeline .ct-year { color: #D4A843; }
+  .slide.dark .closing-timeline .ct-dot { background: #D4A843; box-shadow: 0 0 8px rgba(212,168,67,0.5); }
+  .slide.dark .closing-timeline .ct-line { background: rgba(212,168,67,0.3); }
+  .slide.dark .closing-quote { color: #F0EDE6; }
+  .slide.dark .closing-sub { color: rgba(255,255,255,0.55); }
+  .slide.dark .accent-gold { color: #D4A843; }
+  /* Thank You */
+  .slide.dark .ty-mark { color: rgba(212,168,67,0.1); }
+  .slide.dark .ty-cn { color: rgba(240,237,230,0.75); }
+  .slide.dark .ty-meta { color: rgba(255,255,255,0.35); }
+  /* Fixed nav adapts to dark slides */
+  body.nav-dark .brand { color: rgba(240,237,230,0.5); }
+  body.nav-dark .topic-pill { background: rgba(255,255,255,0.1); }
+  body.nav-dark .bottom-bar { color: rgba(255,255,255,0.35); }
+  body.nav-dark .chapter-label { color: rgba(255,255,255,0.5); }
+  body.nav-dark .chapter-label::before { background: var(--gold); }
+  body.nav-dark .progress-counter strong { color: rgba(255,255,255,0.7); }
+
+  /* ════════ Nav ════════ */
+  .top-nav {
+    position: fixed; top: 3vh; left: 0; right: 0;
+    padding: 0 4vw;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; pointer-events: none;
+  }
+  .brand {
+    font-family: var(--display-en);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .topic-pill {
+    background: var(--ink); color: var(--paper);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    border: none;
+    font-family: var(--sans-cn);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .topic-pill:hover { background: var(--accent); }
+
+  .slide-menu {
+    position: fixed; top: 7vh; right: 4vw; z-index: 220;
+    width: min(380px, 88vw); max-height: 78vh; overflow-y: auto;
+    background: var(--paper); border: 2px solid var(--ink);
+    box-shadow: 0 14px 50px rgba(10,10,10,0.22);
+    padding: 14px; display: none;
+  }
+  .slide-menu.show { display: block; }
+  .slide-menu-title {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.18em; color: var(--accent);
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+  .slide-menu button {
+    width: 100%; display: grid; grid-template-columns: 34px 1fr;
+    gap: 10px; align-items: center; text-align: left;
+    background: transparent; border: none; border-top: 1px solid var(--line);
+    padding: 10px 4px; cursor: pointer; color: var(--ink); font-family: var(--sans-cn);
+  }
+  .slide-menu button:hover { background: var(--accent-soft); }
+  .slide-menu .sm-num { font-family: var(--display-en); color: var(--accent); font-size: 11px; letter-spacing: 0.12em; }
+  .slide-menu .sm-title { font-size: 13px; line-height: 1.35; }
+
+  .bottom-bar {
+    position: fixed; bottom: 3vh; left: 0; right: 0;
+    padding: 0 4vw;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; pointer-events: none;
+    font-family: var(--sans-en); font-size: 11px; color: var(--ink-mute);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .chapter-label {
+    font-family: var(--sans-cn);
+    text-transform: none; letter-spacing: 0.04em;
+    font-size: 11px; font-weight: 500; color: var(--ink-soft);
+  }
+  .chapter-label::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); margin-right: 8px; vertical-align: middle;
+  }
+  .progress-counter strong { color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+  /* ════════ Typography ════════ */
+  .eyebrow {
+    font-family: var(--sans-en); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--accent); opacity: 0.3; max-width: 100px;
+  }
+  .h-display {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(34px, 4vw, 54px); line-height: 1.18;
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .h-large {
+    font-family: var(--serif-cn); font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3;
+  }
+  .h-mid {
+    font-family: var(--sans-cn); font-weight: 700;
+    font-size: clamp(15px, 1.4vw, 18px); line-height: 1.4;
+  }
+  .body-text {
+    font-family: var(--sans-cn);
+    font-size: clamp(14px, 1.1vw, 16px); line-height: 1.7; color: var(--ink-soft);
+  }
+  .small-text { font-size: 12px; line-height: 1.6; color: var(--ink-mute); }
+  .accent-blue { color: var(--accent); }
+  .accent-gold { color: var(--gold); }
+  .accent-purple { color: #A78BFA; }
+  em.hl {
+    font-style: normal;
+    background: linear-gradient(transparent 65%, rgba(27,61,111,0.22) 65%);
+  }
+
+  /* ════════ Foot bar ════════ */
+  .foot-bar {
+    border-top: 1px solid var(--ink); padding-top: 2vh;
+    display: flex; justify-content: space-between; align-items: center; gap: var(--gap-l);
+  }
+  .foot-quote {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(16px, 1.7vw, 22px); line-height: 1.4; color: var(--accent);
+  }
+  .foot-side {
+    font-size: 13px; color: var(--ink-mute); line-height: 1.6; max-width: 50%;
+  }
+
+  /* ════════ P00 Cover ════════ */
+  .p00 .cover-frame {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 4vh;
+  }
+  .p00 .cover-kicker {
+    font-family: var(--sans-en); font-size: 13px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  .p00 .cover-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(38px, 5vw, 68px); line-height: 1.2;
+  }
+  .p00 .cover-sub {
+    font-size: 16px; color: var(--ink-soft); line-height: 1.7; max-width: 60vw;
+  }
+  .p00 .cover-meta {
+    display: flex; gap: var(--gap-xl); align-items: center;
+    font-family: var(--sans-en); font-size: 12px;
+    letter-spacing: 0.16em; color: var(--ink-mute); text-transform: uppercase;
+  }
+  .p00 .cover-divider {
+    width: 80px; height: 2px; background: var(--accent);
+  }
+
+  /* ════════ New P01 行业背景 ════════ */
+  .factor-strip {
+    display: grid; grid-template-columns: 1fr 340px 1fr;
+    gap: var(--gap-l); align-items: center; flex: 1;
+  }
+  .factor-col {
+    display: flex; flex-direction: column; gap: var(--gap-m);
+  }
+  .factor-col-title {
+    font-family: var(--sans-en); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+  }
+  .factor-item-row {
+    display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: baseline;
+    font-size: clamp(13px, 1vw, 15px); line-height: 1.55; color: var(--ink-soft);
+  }
+  .factor-item-row .fi-num {
+    font-family: var(--sans-en); font-weight: 700; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.06em;
+  }
+  .factor-center {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: var(--gap-m); padding: 0 var(--gap-s);
+    min-width: 280px;
+  }
+  .battle-box {
+    background: var(--accent-deep); color: var(--paper); border-radius: 6px;
+    padding: var(--gap-m) var(--gap-l); text-align: center;
+  }
+  .battle-box .bb-label {
+    font-family: var(--sans-en); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .battle-box .bb-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(16px, 1.6vw, 22px); line-height: 1.35;
+  }
+  .battle-box .bb-desc {
+    font-size: 13px; color: rgba(240,237,230,0.7); margin-top: 8px; line-height: 1.5;
+  }
+  .factor-arrow {
+    font-family: var(--sans-en); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; color: var(--ink-faint); text-align: center;
+  }
+  .kox-result {
+    background: var(--accent-soft); border: 1px solid var(--accent-light);
+    border-radius: 6px; padding: var(--gap-s) var(--gap-m);
+    text-align: center; margin-top: auto;
+  }
+  .kox-result strong { color: var(--accent); }
+
+  /* ════════ New P02 AI 趋势 ════════ */
+  .two-legs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-l);
+    flex: 1; align-items: stretch;
+  }
+  .leg-card {
+    border: 2px solid var(--line); border-radius: 8px; padding: var(--gap-l);
+    display: flex; flex-direction: column; gap: var(--gap-m);
+  }
+  .leg-card.leg-volume { border-color: var(--accent); }
+  .leg-card.leg-trust { border-color: var(--gold); }
+  .leg-num {
+    font-family: var(--display-en); font-size: clamp(36px, 4vw, 56px);
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .leg-card.leg-volume .leg-num { color: var(--accent); }
+  .leg-card.leg-trust .leg-num { color: var(--gold); }
+  .leg-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(18px, 1.8vw, 24px); line-height: 1.3;
+  }
+  .leg-points {
+    display: flex; flex-direction: column; gap: 8px;
+    font-size: clamp(13px, 1vw, 15px); color: var(--ink-soft); line-height: 1.6;
+  }
+  .leg-points li { list-style: none; padding-left: 18px; position: relative; }
+  .leg-points li::before {
+    content: '→'; position: absolute; left: 0;
+    font-family: var(--sans-en); font-size: 12px; color: var(--ink-faint);
+  }
+  .leg-card.leg-volume .leg-points li::before { color: var(--accent); }
+  .leg-card.leg-trust .leg-points li::before { color: var(--gold); }
+  .leg-bottom {
+    margin-top: auto; padding-top: var(--gap-s);
+    border-top: 1px solid var(--line);
+    font-family: var(--serif-cn); font-weight: 700;
+    font-size: clamp(14px, 1.2vw, 17px); line-height: 1.4; color: var(--ink);
+  }
+  .ai-context-bar {
+    background: var(--ink); color: var(--paper); border-radius: 6px;
+    padding: var(--gap-m) var(--gap-l);
+    display: grid; grid-template-columns: auto 1fr; gap: var(--gap-l); align-items: center;
+  }
+  .ai-context-bar .acb-stat {
+    font-family: var(--display-en); font-size: clamp(28px, 3vw, 42px);
+    color: var(--gold); line-height: 1;
+  }
+  .ai-context-bar .acb-text {
+    font-size: clamp(13px, 1.1vw, 16px); color: rgba(240,237,230,0.8); line-height: 1.6;
+  }
+
+  /* ════════ P01 Opening (now P03) ════════ */
+  .p01 .two-paths {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0; align-items: stretch;
+  }
+  .path-card {
+    padding: 4vh 3vw;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  .path-card.path-a {
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+  }
+  .path-card.path-b {
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid #C9A84C;
+  }
+  .path-label {
+    font-family: var(--display-en); font-size: 14px;
+    letter-spacing: 0.18em; margin-bottom: 2vh;
+  }
+  .path-card.path-a .path-label { color: var(--ink-faint); }
+  .path-card.path-b .path-label { color: #C9A84C; }
+  .path-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35;
+    margin-bottom: 2vh;
+  }
+  .path-steps {
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .path-card.path-a .path-steps { color: var(--ink-mute); }
+  .path-card.path-b .path-steps { color: rgba(242,237,226,0.85); }
+  .path-step { display: flex; align-items: center; gap: 10px; }
+  .path-step .step-arrow { font-family: var(--sans-en); color: var(--ink-faint); font-size: 12px; }
+  .path-card.path-b .step-arrow { color: #C9A84C; }
+  .path-result {
+    margin-top: 2vh; padding: 14px 18px;
+    font-family: var(--serif-cn); font-weight: 700;
+    font-size: 16px;
+  }
+  .path-card.path-a .path-result {
+    background: rgba(181,18,27,0.06); border-left: 3px solid var(--crisis); color: var(--crisis);
+  }
+  .path-card.path-b .path-result {
+    background: rgba(201,168,76,0.18); border-left: 3px solid #C9A84C; color: #C9A84C;
+  }
+  .path-vs {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display-en); font-size: 18px;
+    color: var(--ink-faint); letter-spacing: 0.1em;
+  }
+
+  /* ════════ P02 道法术器 ════════ */
+  .tao-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px; align-items: stretch;
+  }
+  .tao-card {
+    padding: 1.6vh 1.4vw;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    position: relative;
+  }
+  .tao-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .tao-card:nth-child(1)::before { background: var(--gold); }
+  .tao-card:nth-child(2)::before { background: var(--accent); }
+  .tao-card:nth-child(3)::before { background: var(--trust-high); }
+  .tao-card:nth-child(4)::before { background: var(--ink); }
+  .tao-card:nth-child(1) { background: var(--ink); color: var(--paper); }
+  .tao-card .tc-kicker {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.18em; margin-bottom: 8px;
+  }
+  .tao-card:nth-child(1) .tc-kicker { color: var(--gold); }
+  .tao-card:not(:nth-child(1)) .tc-kicker { color: var(--accent); }
+  .tao-card .tc-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(14px, 1.3vw, 18px); line-height: 1.3; margin-bottom: 6px;
+  }
+  .tao-card .tc-desc {
+    font-size: 12px; line-height: 1.6;
+  }
+  .tao-card:nth-child(1) .tc-desc { color: rgba(242,237,226,0.8); }
+  .tao-card:not(:nth-child(1)) .tc-desc { color: var(--ink-soft); }
+  .tao-card .tc-map {
+    margin-top: auto; padding-top: 2vh;
+    font-size: 12px; font-weight: 600;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .tao-card:nth-child(1) .tc-map { color: var(--gold); border-top-color: rgba(255,255,255,0.15); }
+  .tao-card:not(:nth-child(1)) .tc-map { color: var(--accent); border-top-color: var(--line); }
+
+  /* 道法术器 landing row */
+  .tao-landing-label {
+    font-family: var(--display-en); font-size: 13px; letter-spacing: 0.15em;
+    color: var(--ink-mute); margin: 2.5vh 0 1.2vh;
+  }
+  .tao-landing-label span { color: var(--accent); font-weight: 700; }
+  .tao-landing {
+    flex: 1;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; align-items: stretch;
+  }
+  .tl-cell {
+    padding: 2.4vh 1.8vw;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    font-size: 15px; line-height: 1.8;
+    display: flex; flex-direction: column;
+  }
+  .tl-cell strong { font-weight: 700; }
+  .tl-cell .tl-tag {
+    font-family: var(--display-en); font-size: 12px; letter-spacing: 0.12em;
+    color: var(--accent); font-weight: 700; margin-bottom: 10px;
+  }
+
+  /* ════════ TOC / Agenda ════════ */
+  /* ── TOC Agenda ── */
+  .toc-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3vw; flex: 1; align-items: stretch;
+  }
+  .toc-part {
+    padding: 3vh 2.5vw; display: flex; flex-direction: column;
+  }
+  .toc-part-head {
+    margin-bottom: 2.5vh; padding-bottom: 1.5vh;
+    border-bottom: 2px solid var(--ink);
+  }
+  .toc-part.part-2 .toc-part-head { border-bottom-color: var(--accent); }
+  .toc-part-label {
+    display: inline-block;
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.2em; color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .toc-part.part-2 .toc-part-label { color: var(--accent); }
+  .toc-part-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(20px, 2vw, 28px); line-height: 1.3;
+  }
+  /* 条目组 */
+  .toc-group { margin-bottom: 2vh; }
+  .toc-group:last-child { margin-bottom: 0; }
+  .toc-group-label {
+    font-size: 10px; letter-spacing: 0.12em; color: var(--ink-faint);
+    text-transform: uppercase; margin-bottom: 0.8vh;
+    font-family: var(--display-en);
+  }
+  .toc-items { list-style: none; padding: 0; margin: 0; }
+  .toc-items li {
+    font-size: 14px; line-height: 1.5;
+    padding: 8px 0 8px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .toc-items li:last-child { border-bottom: none; }
+  .toc-num {
+    font-family: var(--display-en); font-weight: 900;
+    font-size: 14px; min-width: 28px;
+    color: var(--ink); opacity: 0.25; line-height: 1;
+  }
+  .toc-part.part-2 .toc-num { color: var(--accent); opacity: 0.4; }
+  .toc-item-text { flex: 1; }
+  .toc-brief-tag {
+    font-size: 9px; font-family: var(--display-en); letter-spacing: 0.08em;
+    color: var(--gold); background: rgba(156,122,42,0.08);
+    padding: 2px 8px; border-radius: 2px; border: 1px solid rgba(156,122,42,0.15);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  /* Part 2 对齐顶部 */
+  .toc-part.part-2 { justify-content: flex-start; }
+
+  /* ════════ Case cards ════════ */
+  .case-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; flex: 1; }
+  .case-card {
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 2.4vh 1.8vw; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .case-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+  .case-card:nth-child(1)::before { background: var(--accent); }
+  .case-card:nth-child(2)::before { background: var(--gold); }
+  .case-card:nth-child(3)::before { background: var(--trust-high); }
+  .case-brand {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.15em; color: var(--accent); margin-bottom: 8px;
+  }
+  .case-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(14px, 1.3vw, 19px); line-height: 1.3; margin-bottom: 10px;
+  }
+  .case-desc { font-size: 12px; line-height: 1.6; color: var(--ink-soft); margin-bottom: auto; }
+  .case-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .cs-item { text-align: center; }
+  .cs-num { font-family: var(--display-en); font-size: clamp(16px, 1.6vw, 22px); font-weight: 900; color: var(--accent); line-height: 1.2; }
+  .case-card:nth-child(2) .cs-num { color: #C9A84C; }
+  .case-card:nth-child(3) .cs-num { color: var(--trust-high); }
+  .cs-label { font-size: 11px; color: var(--ink-mute); margin-top: 4px; }
+  .case-takeaway {
+    margin-top: 10px; padding: 8px 12px;
+    background: var(--accent-soft); font-size: 11px; line-height: 1.5;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* ════════ AI赋能链路 ════════ */
+  .funnel-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .funnel-card {
+    background: var(--ink); color: var(--paper); padding: 2.4vh 1.8vw;
+    border-left: 4px solid var(--accent); display: flex; flex-direction: column;
+  }
+  .funnel-card.gold-step { border-left-color: #D4A843; }
+  .funnel-card.gold-step .funnel-stage { color: #D4A843; }
+  .funnel-stage {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.15em; color: var(--accent); margin-bottom: 8px;
+  }
+  .funnel-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(16px, 1.4vw, 20px); line-height: 1.3; margin-bottom: 10px;
+  }
+  .funnel-desc { font-size: 13px; line-height: 1.7; color: rgba(242,237,226,0.8); }
+  .budget-table {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 2vh;
+  }
+  .bt-cell {
+    text-align: center; padding: 1.4vh 1vw;
+    background: var(--accent-soft); border-top: 3px solid var(--accent);
+  }
+  .bt-pct { font-family: var(--display-en); font-size: clamp(24px, 2.4vw, 36px); font-weight: 900; color: var(--accent); }
+  .bt-name { font-size: 13px; font-weight: 700; margin: 6px 0 4px; }
+  .bt-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ════════ KPI 推演 ════════ */
+  .kpi-breakdown {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 1.6vh;
+  }
+  .kpi-tier {
+    text-align: center; padding: 1.2vh 0.8vw;
+    background: var(--paper); border: 1px solid var(--line); position: relative;
+  }
+  .kpi-tier::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+  }
+  .kpi-tier:nth-child(1)::before { background: var(--trust-high); }
+  .kpi-tier:nth-child(2)::before { background: var(--accent); }
+  .kpi-tier:nth-child(3)::before { background: var(--gold); }
+  .kpi-tier:nth-child(4)::before { background: var(--ink-mute); }
+  .kt-count { font-family: var(--display-en); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-mute); margin-bottom: 4px; }
+  .kt-label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .kt-num { font-family: var(--display-en); font-size: clamp(20px, 2vw, 28px); font-weight: 900; color: var(--accent); line-height: 1; }
+  .kt-sub { font-size: 11px; color: var(--ink-mute); margin-top: 4px; }
+  .kpi-tier:nth-child(1) .kt-num { color: var(--trust-high); }
+  .kpi-tier:nth-child(3) .kt-num { color: var(--gold); }
+  .kpi-tier:nth-child(4) .kt-num { color: var(--ink-mute); }
+
+  .boom-criteria {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.2vh;
+  }
+  .boom-item {
+    text-align: center; padding: 1vh 0.6vw;
+    background: var(--ink); color: var(--paper);
+  }
+  .boom-metric { font-family: var(--display-en); font-size: clamp(14px, 1.4vw, 20px); font-weight: 900; color: var(--gold); }
+  .boom-label { font-size: 11px; color: rgba(242,237,226,0.7); margin-top: 2px; }
+
+  /* ════════ 验收标准 ════════ */
+  .verify-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .verify-card {
+    padding: 2vh 1.4vw; border: 1px solid var(--line);
+    background: var(--paper); display: flex; flex-direction: column;
+  }
+  .verify-card.dark {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+  .vc-tag {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.15em; color: var(--accent); margin-bottom: 8px;
+  }
+  .verify-card.dark .vc-tag { color: var(--gold); }
+  .vc-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(15px, 1.3vw, 19px); line-height: 1.3; margin-bottom: 10px;
+  }
+  .vc-list { font-size: 12px; line-height: 1.8; color: var(--ink-soft); }
+  .verify-card.dark .vc-list { color: rgba(242,237,226,0.8); }
+  .vc-list strong { color: var(--accent); font-weight: 700; }
+  .verify-card.dark .vc-list strong { color: var(--gold); }
+
+  /* ════════ P12 ICC 公司速览 ════════ */
+  .company-layout {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5vw; align-items: stretch;
+  }
+  .company-card {
+    padding: 3vh 2.2vw; display: flex; flex-direction: column;
+    border: 1px solid rgba(212,168,67,0.15);
+    background: rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+  }
+  .company-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: #D4A843;
+  }
+  .cc-badge {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.18em; margin-bottom: 10px;
+  }
+  .company-card.icc .cc-badge { color: #D4A843; }
+  .company-card.mm { border-color: rgba(167,139,250,0.2); }
+  .company-card.mm::before { background: #A78BFA; }
+  .company-card.mm .cc-badge { color: #A78BFA; }
+  .cc-name {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(22px, 2.2vw, 30px); color: #F0EDE6;
+    line-height: 1.2; margin-bottom: 6px;
+  }
+  .cc-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 2vh; }
+  .cc-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 2vh;
+  }
+  .cc-stat-num {
+    font-family: var(--display-en); font-size: clamp(20px, 2vw, 28px);
+    font-weight: 900; color: #D4A843; line-height: 1;
+  }
+  .company-card.mm .cc-stat-num { color: #A78BFA; }
+  .cc-stat-label { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+  .cc-list {
+    font-size: 13px; line-height: 2; color: rgba(255,255,255,0.7);
+    flex: 1;
+  }
+  .cc-list strong { color: #F0EDE6; font-weight: 600; }
+  .cc-clients {
+    margin-top: auto; padding-top: 1.5vh;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6;
+  }
+  .cc-clients strong { color: rgba(255,255,255,0.6); }
+  .company-bridge {
+    margin-top: 2vh; padding: 14px 24px;
+    background: rgba(212,168,67,0.08);
+    border: 1px solid rgba(212,168,67,0.2);
+    text-align: center; font-size: 14px; color: rgba(255,255,255,0.75);
+  }
+  .company-bridge strong { color: #D4A843; font-weight: 700; }
+
+  /* ── ICC card: team banner ── */
+  .cc-team-banner {
+    margin-top: auto; padding: 14px 16px;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(212,168,67,0.15);
+    min-height: 110px;
+  }
+  .cc-team-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('群像人物图.png') center 18%/cover no-repeat;
+    opacity: 0.55;
+  }
+  .cc-team-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.7) 100%);
+  }
+  .cc-team-banner > * { position: relative; z-index: 1; }
+  .cc-team-label {
+    font-family: var(--display-en); font-size: 8px;
+    letter-spacing: 0.2em; color: rgba(212,168,67,0.6);
+    margin-bottom: 8px;
+  }
+  .cc-team-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .cc-bg-tag {
+    padding: 3px 10px; font-size: 10px; font-weight: 600;
+    color: #F0EDE6; letter-spacing: 0.02em;
+    border: 1px solid rgba(212,168,67,0.35);
+    background: rgba(212,168,67,0.12);
+    backdrop-filter: blur(4px);
+  }
+  .cc-team-desc {
+    margin-top: 8px; font-size: 10px;
+    color: rgba(255,255,255,0.5); line-height: 1.5;
+  }
+
+  /* ── Musemine card: product preview ── */
+  .cc-product-preview {
+    margin-top: auto; position: relative; overflow: hidden;
+    border: 1px solid rgba(167,139,250,0.2);
+  }
+  .cc-product-preview img {
+    width: 100%; display: block;
+    object-fit: contain;
+  }
+  .cc-product-label {
+    position: absolute; top: 6px; left: 8px; z-index: 1;
+    font-family: var(--display-en); font-size: 8px;
+    letter-spacing: 0.18em; color: #A78BFA;
+    background: rgba(0,0,0,0.7); padding: 2px 7px;
+  }
+
+  /* ── ICC card: evolution timeline ── */
+  .cc-evo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.5vh; }
+  .cc-evo-item {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 5px 0;
+    border-left: 3px solid rgba(212,168,67,0.15);
+    padding-left: 10px;
+  }
+  .cc-evo-item:last-child { border-left-color: #D4A843; }
+  .cc-evo-year {
+    font-family: var(--display-en); font-size: 10px;
+    color: rgba(212,168,67,0.5); min-width: 62px; flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+  .cc-evo-item:last-child .cc-evo-year { color: #D4A843; }
+  .cc-evo-era {
+    font-weight: 700; font-size: 12px; color: #F0EDE6;
+    white-space: nowrap;
+  }
+  .cc-evo-detail {
+    font-size: 10px; color: rgba(255,255,255,0.45);
+    margin-left: auto; white-space: nowrap;
+  }
+  .cc-evo-item:last-child .cc-evo-era { color: #D4A843; }
+
+  /* ════════ P13 三年进化 ════════ */
+  .evo-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 0.8fr 0.9fr 1.3fr 1fr;
+    gap: 10px; align-items: stretch;
+  }
+  .evo-card {
+    padding: 2.2vh 1.6vw; display: flex; flex-direction: column;
+    border: 1px solid rgba(212,168,67,0.1);
+    background: rgba(255,255,255,0.03);
+    position: relative;
+  }
+  .evo-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: rgba(212,168,67,0.2);
+  }
+  .evo-card:last-child::before { background: #D4A843; box-shadow: 0 0 12px rgba(212,168,67,0.4); }
+  .evo-card:nth-child(3)::before { background: rgba(212,168,67,0.5); }
+  .evo-year-label {
+    font-family: var(--display-en); font-weight: 900;
+    font-size: clamp(28px, 2.8vw, 40px); color: rgba(212,168,67,0.2);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .evo-card:nth-child(3) .evo-year-label { color: rgba(212,168,67,0.35); }
+  .evo-card:last-child .evo-year-label { color: #D4A843; }
+  .evo-phase {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.15em; color: rgba(255,255,255,0.35); margin-bottom: 1.2vh;
+  }
+  .evo-card:last-child .evo-phase { color: #D4A843; }
+  .evo-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(15px, 1.4vw, 20px); color: #F0EDE6;
+    line-height: 1.35; margin-bottom: 1vh;
+  }
+  .evo-desc {
+    font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.55);
+    flex: 1;
+  }
+  .evo-proof {
+    margin-top: 1.2vh; padding-top: 1vh;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .evo-proof-item {
+    display: flex; align-items: baseline; gap: 6px;
+    font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px;
+  }
+  .evo-proof-item:last-child { margin-bottom: 0; }
+  .evo-proof-num {
+    font-family: var(--display-en); font-weight: 900;
+    font-size: 14px; color: #D4A843; flex-shrink: 0;
+  }
+  .evo-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1vh; }
+  .evo-tag {
+    font-size: 9px; padding: 2px 8px; border-radius: 2px;
+    background: rgba(212,168,67,0.1); color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(212,168,67,0.15);
+  }
+  .evo-card:last-child .evo-tag {
+    background: rgba(212,168,67,0.15); color: #D4A843;
+    border-color: rgba(212,168,67,0.3);
+  }
+
+  /* ════════ 增值资源 ════════ */
+  .value-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .value-card {
+    padding: 2vh 1.5vw; border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02); display: flex; flex-direction: column;
+    position: relative;
+  }
+  .value-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: rgba(212,168,67,0.15);
+  }
+  .value-card.vc-purple::before { background: rgba(167,139,250,0.4); }
+  .value-tag {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.15em; color: #D4A843; margin-bottom: 6px;
+  }
+  .value-card.vc-purple .value-tag { color: #A78BFA; }
+  .value-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(15px, 1.3vw, 19px); line-height: 1.3; margin-bottom: 8px;
+    color: #F0EDE6;
+  }
+  .value-desc { font-size: 11px; line-height: 1.65; color: rgba(255,255,255,0.5); }
+  /* 资源池（占 grid 最后一格） */
+  .resource-pool {
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    padding: 2vh 1.5vw; display: flex; flex-direction: column;
+  }
+  .rp-label {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.15em; color: rgba(212,168,67,0.5); margin-bottom: 10px;
+  }
+  .rp-list { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; }
+  .rp-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(255,255,255,0.6);
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .rp-item:last-child { border-bottom: none; }
+  .rp-dot {
+    width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+    background: #D4A843;
+  }
+
+  /* ════════ 选题日历 + 对标账号 ════════ */
+  .calendar-grid {
+    flex: 1; display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 6px; min-height: 0;
+  }
+  .cal-cell {
+    padding: 10px 12px; border: 1px solid var(--line);
+    background: var(--accent-soft); display: flex; flex-direction: column;
+    font-size: 12px; line-height: 1.5; overflow: hidden;
+  }
+  .cal-month {
+    font-family: var(--display-en); font-size: 15px; font-weight: 700;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .cal-theme { font-weight: 700; font-size: 13px; color: var(--ink-soft); margin-bottom: 3px; }
+  .cal-detail { color: var(--ink-mute); font-size: 11px; }
+  .cal-tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    background: var(--accent-light); color: var(--accent); border-radius: 2px;
+    margin-top: auto; align-self: flex-start;
+  }
+  .benchmark-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .bm-chip {
+    font-size: 12px; padding: 4px 12px;
+    border: 1px solid var(--line); color: var(--ink-mute);
+    background: rgba(27,61,111,0.03);
+  }
+  .bm-chip strong { color: var(--accent); }
+
+  /* ════════ AIGC 全流程 Flowchart ════════ */
+  .fc { display:flex; flex-direction:column; align-items:center; gap:0; flex:1; justify-content:center; }
+  .fc-nd {
+    padding:5px 20px; border-radius:6px;
+    font-size:clamp(10px,0.85vw,12px); line-height:1.4;
+    text-align:center;
+    border:1.5px solid rgba(29,42,70,0.2);
+    background:rgba(29,42,70,0.04);
+  }
+  .fc-nd.nd-start { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  .fc-nd.nd-ai { border-color:var(--accent); background:rgba(29,42,70,0.08); }
+  .fc-nd.nd-end { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  .fc-vl { width:0; height:10px; border-left:1.5px solid rgba(29,42,70,0.3); }
+  .fc-grp {
+    display:flex; gap:10px; justify-content:center;
+    padding:7px 14px;
+    border:1.5px dashed rgba(29,42,70,0.18);
+    border-radius:8px;
+    background:rgba(29,42,70,0.02);
+    position:relative;
+  }
+  .fc-grp::before {
+    content:'并行'; position:absolute; top:-8px; left:12px;
+    font-size:8px; letter-spacing:0.08em; color:var(--ink-mute);
+    background:var(--cream); padding:0 4px;
+    font-family:var(--sans);
+  }
+  .fc-grp .fc-nd { min-width:135px; white-space:normal; }
+  .pipe-stats {
+    display: flex; gap: 12px; justify-content: center;
+    margin-top: auto; padding-top: 16px;
+  }
+  .pipe-stat {
+    text-align: center; padding: 12px 20px;
+    border: 1px solid var(--line); background: var(--accent-soft);
+  }
+  .pipe-stat-num {
+    font-family: var(--display-en); font-size: clamp(20px, 2vw, 28px);
+    font-weight: 900; color: var(--accent);
+  }
+  .pipe-stat-label { font-size: 10px; color: var(--ink-mute); margin-top: 2px; }
+
+  /* ════════ 投放策略 ════════ */
+  .launch-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .launch-card {
+    padding: 2vh 1.5vw; border: 1px solid var(--line);
+    background: var(--accent-soft); display: flex; flex-direction: column;
+  }
+  .launch-card-tag {
+    font-family: var(--display-en); font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  .launch-card-title {
+    font-family: var(--serif-cn); font-size: clamp(17px, 1.5vw, 22px);
+    font-weight: 900; color: var(--ink); margin-bottom: 8px;
+  }
+  .launch-card-body { font-size: 13px; color: var(--ink-mute); line-height: 1.7; }
+  .launch-card-body strong { color: var(--accent); }
+
+  /* ════════ AI 能力全景 (dark) ════════ */
+  .ai-cap-grid {
+    flex: 1; display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+  }
+  .ai-cap-card {
+    padding: 2.5vh 2vw; border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03); display: flex; flex-direction: column;
+    border-radius: 6px;
+  }
+  .ai-cap-icon { font-size: 24px; margin-bottom: 8px; }
+  .ai-cap-tag {
+    font-family: var(--display-en); font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #D4A843; margin-bottom: 8px;
+  }
+  .ai-cap-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(18px, 1.5vw, 24px); color: #F0EDE6; margin-bottom: 10px;
+  }
+  .ai-cap-body { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+  .ai-cap-body strong { color: #D4A843; text-decoration: none; }
+  .ai-cap-card.cap-purple .ai-cap-tag { color: #A78BFA; }
+  .ai-cap-card.cap-purple .ai-cap-body strong { color: #A78BFA; }
+
+  /* ════════ Demo Reel (tech × art) ════════ */
+  .demo-duo {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2vw; align-items: center;
+  }
+  .demo-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .demo-label {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .demo-label.tech { color: #A78BFA; }
+  .demo-label.art { color: #D4A843; }
+  .demo-screen {
+    position: relative; width: 100%; aspect-ratio: 16/9;
+    background: #000; cursor: pointer; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+  .demo-screen video {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+  }
+  .demo-play {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4); transition: opacity 0.3s;
+    gap: 10px;
+  }
+  .demo-play-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .demo-play-btn.tech { border: 2px solid rgba(167,139,250,0.6); }
+  .demo-play-btn.art { border: 2px solid rgba(212,168,67,0.6); }
+  .demo-play-btn svg { fill: currentColor; }
+  .demo-play-btn.tech svg { fill: #A78BFA; }
+  .demo-play-btn.art svg { fill: #D4A843; }
+  .demo-play-hint {
+    font-size: 10px; letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+  }
+  .demo-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(15px, 1.3vw, 19px); color: #F0EDE6;
+    text-align: center;
+  }
+  .demo-sub {
+    font-size: 11px; color: rgba(255,255,255,0.45);
+    text-align: center; line-height: 1.5;
+  }
+
+  /* ════════ Section dividers ════════ */
+  .section-divider {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .section-num {
+    font-family: var(--display-en);
+    font-size: clamp(100px, 14vw, 200px);
+    line-height: 0.85; color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .section-label {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(24px, 3vw, 42px);
+    margin-top: 2vh; line-height: 1.3;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--ink-soft);
+    margin-top: 2vh; max-width: 54vw; line-height: 1.7;
+  }
+
+  /* ════════ P05 Account Diagnosis ════════ */
+  .diag-layout {
+    flex: 1; display: grid;
+    grid-template-areas:
+      "metrics metrics"
+      "phones  findings"
+      "verdict verdict";
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.8vh 2.5vw;
+  }
+  .diag-metrics {
+    grid-area: metrics;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .phone-pair {
+    grid-area: phones;
+    display: flex; gap: 14px; align-self: center;
+  }
+  .phone-wrap { text-align: center; }
+  .phone-frame {
+    width: 135px; border-radius: 16px;
+    overflow: hidden; border: 3px solid var(--line);
+    background: #000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .phone-frame img { width: 100%; display: block; }
+  .phone-label {
+    font-size: 11px; color: var(--ink-faint);
+    margin-top: 8px; font-family: var(--sans-en);
+    letter-spacing: 0.08em;
+  }
+  .diag-findings {
+    grid-area: findings; align-self: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .dm-metric {
+    padding: 12px 10px; text-align: center;
+    background: var(--paper); border: 1px solid var(--line);
+  }
+  .dm-metric .dm-val {
+    font-family: var(--display-en); font-size: 24px; color: var(--crisis);
+  }
+  .dm-metric.neutral .dm-val { color: var(--accent); }
+  .dm-metric .dm-label {
+    font-size: 11px; color: var(--ink-mute); margin-top: 4px;
+  }
+  .dm-metric .dm-sub {
+    font-size: 10px; color: var(--ink-faint); margin-top: 2px;
+  }
+  .finding-card {
+    padding: 14px 16px;
+    border-left: 3px solid var(--crisis);
+    background: var(--paper);
+  }
+  .finding-card.positive { border-left-color: var(--trust-high); }
+  .finding-card .fc-num {
+    font-family: var(--sans-en); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--crisis); margin-bottom: 4px;
+  }
+  .finding-card.positive .fc-num { color: var(--trust-high); }
+  .finding-card .fc-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .finding-card .fc-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.6; }
+  .diag-verdict {
+    grid-area: verdict;
+    padding: 14px 20px; background: var(--ink); color: var(--paper);
+    font-size: 13px; line-height: 1.7; display: flex; align-items: center; gap: 12px;
+  }
+  .diag-verdict strong { color: var(--gold); }
+  .dv-arrow {
+    font-family: var(--display-en); font-size: 18px;
+    color: var(--gold); flex-shrink: 0;
+  }
+  .ip-panel {
+    background: var(--ink); color: var(--paper);
+    padding: 2.5vh 2.5vw;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    border-left: 5px solid var(--gold);
+    overflow: hidden;
+  }
+  .ip-panel .ip-kicker {
+    font-family: var(--display-en); font-size: 12px;
+    letter-spacing: 0.2em; color: #D4A843; margin-bottom: 1.4vh;
+  }
+  .ip-panel .ip-title {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3;
+  }
+  .ip-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 2vh;
+  }
+  .ip-pillar {
+    padding: 14px 16px;
+    border: 1px solid rgba(242,237,226,0.2);
+    background: rgba(242,237,226,0.06);
+  }
+  .ip-pillar .pil-num {
+    font-family: var(--display-en); font-size: 11px;
+    color: #D4A843; letter-spacing: 0.14em; margin-bottom: 6px;
+  }
+  .ip-pillar .pil-title {
+    font-weight: 700; font-size: 14px; margin-bottom: 4px;
+  }
+  .ip-pillar .pil-desc {
+    font-size: 12px; color: rgba(242,237,226,0.7); line-height: 1.55;
+  }
+  /* Compact content mix list */
+  .ip-mix { margin-top: 1.2vh; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .ip-mix-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 6px 10px; font-size: 11px;
+    border-left: 3px solid rgba(212,168,67,0.2);
+    background: rgba(242,237,226,0.04);
+  }
+  .ip-mix-item.main { border-left-color: #D4A843; background: rgba(212,168,67,0.08); }
+  .mix-pct {
+    font-family: var(--display-en); font-weight: 900; font-size: 11px;
+    color: #D4A843; min-width: 28px; flex-shrink: 0; margin-top: 1px;
+  }
+  .ip-mix-item strong { color: #F0EDE6; font-size: 11px; display: block; }
+  .mix-sub {
+    display: block; font-size: 10px; color: rgba(242,237,226,0.5);
+    line-height: 1.45; margin-top: 2px;
+  }
+  .ip-bottom-bar {
+    padding: 8px 12px; margin-top: auto;
+    background: rgba(212,168,67,0.06); border-top: 1px solid rgba(212,168,67,0.15);
+    font-size: 11px; color: rgba(242,237,226,0.6); text-align: center;
+  }
+  .ip-bottom-bar strong {
+    font-family: var(--display-en); color: #D4A843; font-size: 13px;
+  }
+  .ip-kpi {
+    margin-top: 2vh; padding: 14px 18px;
+    border: 2px solid var(--gold);
+    background: rgba(156,122,42,0.1);
+    display: flex; gap: var(--gap-xl); align-items: center;
+  }
+  .ip-kpi .kpi-item { text-align: center; }
+  .ip-kpi .kpi-num {
+    font-family: var(--display-en); font-size: 26px; color: var(--gold);
+  }
+  .ip-kpi .kpi-label {
+    font-size: 11px; color: rgba(242,237,226,0.7); margin-top: 4px;
+  }
+
+  /* ════════ P06 Repositioning + Growth ════════ */
+  .reposition-layout {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 1.8vw; align-items: stretch;
+  }
+  /* ── Right column: table + storyboard stacked ── */
+  .p06-right {
+    display: flex; flex-direction: column; gap: 1.2vh;
+  }
+  .cadence-panel { display: flex; flex-direction: column; gap: 0; }
+  .cadence-grid { display: flex; flex-direction: column; gap: 0; }
+  .cadence-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.5fr 0.55fr 0.8fr;
+    padding: 8px 14px; align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line); border-top: none;
+    font-size: 12px;
+  }
+  .cadence-row:first-child { border-top: 1px solid var(--line); }
+  .cadence-row.header {
+    background: var(--accent); color: var(--paper);
+    border-color: var(--accent);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.04em; padding: 7px 14px;
+  }
+  .cr-name { font-weight: 700; font-size: 12px; }
+  .cr-name small {
+    font-weight: 400; color: var(--ink-mute);
+    font-size: 10px; display: block; margin-top: 1px;
+  }
+  .cr-count {
+    font-family: var(--display-en); color: var(--accent);
+    font-size: 14px; text-align: center;
+  }
+  .cr-cycle { color: var(--ink-mute); font-size: 11px; text-align: center; }
+  .cr-quality { text-align: center; }
+  .cr-tag {
+    display: inline-block; padding: 2px 7px;
+    border-radius: 2px; font-size: 9px;
+    letter-spacing: 0.04em; font-weight: 600;
+  }
+  .cr-tag.boom { background: rgba(181,18,27,0.1); color: var(--crisis); }
+  .cr-tag.fine { background: rgba(27,111,74,0.1); color: var(--trust-high); }
+  .cr-tag.std { background: rgba(27,61,111,0.1); color: var(--accent); }
+  .cr-tag.fast { background: rgba(156,122,42,0.15); color: #9C7A2A; }
+  .cadence-total {
+    padding: 8px 14px; background: var(--ink); color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px; font-size: 12px;
+  }
+  .cadence-total strong {
+    font-family: var(--display-en); color: #D4A843; font-size: 15px;
+  }
+
+  /* ── Storyboard panel (bottom of right column) ── */
+  .storyboard-panel {
+    position: relative; overflow: hidden;
+    background: #111; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .storyboard-panel img {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+  }
+  .sb-label {
+    position: absolute; top: 6px; left: 8px;
+    font-family: var(--display-en); font-size: 8px; letter-spacing: 0.12em;
+    color: #D4A843; background: rgba(0,0,0,0.7);
+    padding: 2px 7px; z-index: 1;
+  }
+
+  /* ════════ P06b Video Demo ════════ */
+  .video-cinema {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: #0A0A0A; position: relative;
+    margin: 0 -4vw -3vh -4vw; /* bleed to edges */
+    padding: 3vh 4vw;
+  }
+  .video-cinema .vc-label {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.2em; color: rgba(212,168,67,0.5);
+    margin-bottom: 1.5vh; text-transform: uppercase;
+  }
+  .video-wrap {
+    position: relative; width: 85%; max-width: 960px;
+    aspect-ratio: 16/9; background: #000;
+    box-shadow: 0 0 80px rgba(212,168,67,0.08);
+    cursor: pointer;
+  }
+  .video-wrap video {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+    background: #000;
+  }
+  .video-play-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4);
+    transition: opacity 0.4s;
+  }
+  .video-play-overlay.hidden { opacity: 0; pointer-events: none; }
+  .vpo-btn {
+    width: 72px; height: 72px;
+    border: 2px solid rgba(212,168,67,0.6);
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .vpo-btn:hover { transform: scale(1.08); border-color: #D4A843; }
+  .vpo-btn svg { fill: #D4A843; margin-left: 4px; }
+  .vpo-hint {
+    font-size: 11px; color: rgba(242,237,226,0.5);
+    margin-top: 12px; letter-spacing: 0.06em;
+  }
+  .video-cinema .vc-title {
+    font-family: var(--serif-cn); font-weight: 700;
+    font-size: clamp(14px, 1.4vw, 18px);
+    color: rgba(242,237,226,0.7); margin-top: 1.8vh;
+    text-align: center;
+  }
+  .video-cinema .vc-ep {
+    font-family: var(--display-en); font-size: 9px;
+    letter-spacing: 0.15em; color: #D4A843; margin-top: 0.6vh;
+  }
+
+  /* ════════ P07 Trust Matrix ════════ */
+  .matrix-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .matrix-tier {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0; align-items: stretch;
+  }
+  .tier-label {
+    padding: 2vh 1.6vw;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    color: var(--paper);
+  }
+  .tier-label.high { background: var(--trust-high); }
+  .tier-label.mid { background: var(--accent); }
+  .tier-label.base { background: var(--trust-base); }
+  .tier-label .tl-trust {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.18em; color: var(--gold); margin-bottom: 6px;
+  }
+  .tier-label .tl-name {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: 18px; line-height: 1.3;
+  }
+  .tier-label .tl-count {
+    font-family: var(--display-en); font-size: 12px;
+    margin-top: 8px; opacity: 0.8;
+  }
+  .tier-label .tl-rule {
+    font-size: 11px; margin-top: 6px;
+    padding: 3px 8px; border-radius: 2px;
+    background: rgba(255,255,255,0.15);
+    display: inline-block;
+  }
+  .tier-accounts {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .tier-accounts.cols-2 { grid-template-columns: 1fr 1fr; }
+  .tier-accounts.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .tier-accounts.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .acct-card {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--paper-deep);
+    font-size: 12px; line-height: 1.55;
+  }
+  .acct-card .ac-type {
+    font-family: var(--display-en); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .acct-card.digital .ac-type { color: var(--accent); }
+  .acct-card.news .ac-type { color: var(--trust-high); }
+  .acct-card.compare .ac-type { color: var(--gold); }
+  .acct-card.review .ac-type { color: var(--trust-base); }
+  .acct-card .ac-name { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .acct-card .ac-desc { color: var(--ink-mute); }
+
+  /* ════════ P08 Information Journey ════════ */
+  .journey-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .journey-stage {
+    padding: 2.2vh 2vw;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-left: 5px solid var(--line);
+    display: flex; flex-direction: column; gap: 1vh;
+  }
+  .journey-stage:nth-child(1) { border-left-color: rgba(27,61,111,0.25); }
+  .journey-stage:nth-child(2) { border-left-color: rgba(27,61,111,0.45); }
+  .journey-stage:nth-child(3) { border-left-color: rgba(27,61,111,0.7); }
+  .journey-stage:nth-child(4) { border-left-color: var(--accent); }
+  .js-phase {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.14em; color: var(--ink-faint);
+  }
+  .js-question {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3;
+  }
+  .js-mind {
+    font-size: 14px; color: var(--ink-mute); line-height: 1.6;
+  }
+  .js-search-row {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-top: auto;
+  }
+  .js-search-row .jsr-label {
+    font-family: var(--sans-en); font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); flex-shrink: 0;
+  }
+  .js-search-row .jsr-text {
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .js-accounts {
+    padding-top: 1vh; border-top: 1px solid var(--line);
+  }
+  .js-acct-label {
+    font-family: var(--sans-en); font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 6px;
+  }
+  .jsa-tag {
+    display: inline-block; padding: 4px 10px;
+    margin: 3px 4px 3px 0; font-size: 12px;
+    border-radius: 2px; font-weight: 500;
+  }
+  .jsa-tag.intl { background: rgba(27,61,111,0.1); color: var(--accent); }
+  .jsa-tag.neutral { background: rgba(82,80,75,0.1); color: var(--ink-mute); }
+  .jsa-tag.vertical { background: rgba(27,111,74,0.1); color: var(--trust-high); }
+  .journey-contrast {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 12px; margin-top: 1.2vh;
+  }
+  .jc-card {
+    padding: 10px 16px; font-size: 13px; line-height: 1.6;
+  }
+  .jc-card.old {
+    background: var(--paper-deep); color: var(--ink-mute);
+    border-left: 3px solid var(--crisis);
+  }
+  .jc-card.new {
+    background: var(--ink); color: var(--paper);
+    border-left: 3px solid var(--trust-high);
+  }
+  .jc-card.new strong { color: #D4A843; }
+
+  /* ════════ P09 AI Engine ════════ */
+  .engine-flow {
+    flex: 1; display: flex; flex-direction: column;
+    gap: 3vh; justify-content: center;
+  }
+  .flow-pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .flow-step {
+    padding: 18px 14px;
+    text-align: center;
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .flow-step::after {
+    content: '→'; position: absolute;
+    right: -10px; top: 50%; transform: translateY(-50%);
+    color: var(--accent); font-family: var(--display-en); font-size: 14px; z-index: 2;
+  }
+  .flow-step:last-child::after { display: none; }
+  .flow-step .fs-icon { font-size: 24px; margin-bottom: 8px; }
+  .flow-step .fs-name {
+    font-weight: 700; font-size: 13px; margin-bottom: 4px;
+  }
+  .flow-step .fs-desc { font-size: 11px; color: var(--ink-mute); line-height: 1.45; }
+  .flow-step.highlight {
+    background: var(--accent); color: var(--paper); border-color: var(--accent-deep);
+  }
+  .flow-step.highlight .fs-desc { color: rgba(242,237,226,0.8); }
+  .flow-step.highlight::after { color: var(--gold); }
+
+  .engine-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .engine-stat {
+    padding: 18px; text-align: center;
+    background: var(--ink); color: var(--paper);
+  }
+  .engine-stat .es-num {
+    font-family: var(--display-en); font-size: 32px; color: var(--gold);
+  }
+  .engine-stat .es-label {
+    font-size: 12px; color: rgba(242,237,226,0.7); margin-top: 6px; line-height: 1.45;
+  }
+
+  .engine-demo {
+    border: 2px solid var(--accent);
+    padding: 2vh 2vw;
+    background: var(--accent-soft);
+  }
+  .engine-demo .ed-title {
+    font-family: var(--display-en); font-size: 12px;
+    letter-spacing: 0.18em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .demo-split {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .demo-card {
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 16px;
+  }
+  .demo-card .dm-role {
+    font-family: var(--sans-en); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .demo-card:nth-child(1) .dm-role { color: var(--trust-high); }
+  .demo-card:nth-child(2) .dm-role { color: var(--accent); }
+  .demo-card:nth-child(3) .dm-role { color: var(--trust-mid); }
+  .demo-card .dm-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .demo-card .dm-body { font-size: 12px; color: var(--ink-mute); line-height: 1.6; }
+
+  /* ════════ P10 AI Showcase ════════ */
+  .showcase-grid {
+    flex: 1; display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; align-items: stretch;
+  }
+  .showcase-card {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    display: flex; flex-direction: column;
+  }
+  .showcase-card .sc-preview {
+    height: 42vh;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--paper); font-size: 13px; line-height: 1.7;
+    text-align: left; padding: 14px;
+  }
+  .showcase-card .sc-preview strong { color: #D4A843; }
+  .showcase-card .sc-info {
+    padding: 16px 18px;
+  }
+  .showcase-card .sc-type {
+    font-family: var(--display-en); font-size: 11px;
+    letter-spacing: 0.18em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .showcase-card .sc-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .showcase-card .sc-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.6; }
+
+  /* ════════ P10 Dashboard ════════ */
+  .dash-frame {
+    flex: 1; display: grid;
+    grid-template-columns: 120px 1fr;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    border: 1px solid var(--line);
+  }
+  .dash-nav {
+    background: #1A1A2E; padding: 12px 0;
+    display: flex; flex-direction: column;
+  }
+  .dash-brand { padding: 0 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 6px; }
+  .dash-nav-links { display: flex; flex-direction: column; flex: 1; }
+  .dn-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px; font-size: 10px; color: rgba(255,255,255,0.4);
+    border-left: 2px solid transparent; cursor: default; text-decoration: none;
+  }
+  .dn-item.active { color: #fff; background: rgba(255,255,255,0.05); border-left-color: var(--gold); }
+  .dn-item svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.5; flex-shrink: 0; }
+  .dn-badge { font-size: 8px; background: var(--crisis); color: #fff; padding: 1px 4px; border-radius: 8px; margin-left: auto; }
+  .dash-nav-foot { margin-top: auto; padding: 8px 12px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 1px; }
+  .dash-main {
+    background: #F8F7F4; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  }
+  .dash-topbar { display: flex; justify-content: space-between; align-items: center; }
+  .dtb-pill { font-size: 9px; padding: 2px 8px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-faint); cursor: default; }
+  .dtb-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .dash-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .dash-mc { background: #fff; border: 1px solid #E8E5DE; border-radius: 7px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+  .dash-mc-icon { width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+  .dash-mc-icon svg { width: 12px; height: 12px; fill: none; stroke-width: 2; }
+  .dash-mc-label { font-size: 9px; color: var(--ink-faint); }
+  .dash-mc-val { font-family: var(--display-en); font-size: clamp(14px,1.5vw,20px); font-weight: 900; color: #1A1A2E; line-height: 1.1; }
+  .dash-mc-sub { font-size: 8px; color: #9A9690; }
+  .dash-mc-split { display: flex; gap: 6px; margin-top: 2px; }
+  .dash-mc-split span { font-size: 7.5px; color: #9A9690; display: flex; align-items: center; gap: 2px; }
+  .dash-mc-split .spl-dot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+  .dash-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .dash-grid-3 { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 6px; flex: 1; }
+  .dash-card { background: #fff; border: 1px solid #E8E5DE; border-radius: 7px; overflow: hidden; display: flex; flex-direction: column; }
+  .dc-head { padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F0EDE6; }
+  .dc-head h4 { font-size: 10px; font-weight: 600; color: #1A1A2E; }
+  .dc-tag { font-size: 8px; padding: 1px 5px; border-radius: 3px; }
+  .dc-body { padding: 8px 10px; flex: 1; }
+  .dash-tier { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .dash-tier:last-child { margin-bottom: 0; }
+  .dt-label { font-size: 9px; color: var(--ink-mute); width: 80px; flex-shrink: 0; }
+  .dt-label small { font-size: 7.5px; color: #B0ADA6; margin-left: 2px; }
+  .dt-track { flex: 1; height: 5px; background: #F0EDE6; border-radius: 3px; overflow: hidden; }
+  .dt-fill { height: 100%; border-radius: 3px; }
+  .dt-pct { font-size: 9px; font-family: var(--sans-en); font-weight: 600; color: #1A1A2E; width: 26px; text-align: right; }
+  .dash-table { width: 100%; border-collapse: collapse; }
+  .dash-table th { font-size: 8px; color: var(--ink-faint); font-weight: 500; text-align: left; padding: 3px 4px; border-bottom: 1px solid #F0EDE6; }
+  .dash-table td { font-size: 9px; color: var(--ink-soft); padding: 3px 4px; border-bottom: 1px solid #F8F7F4; }
+  .dash-table td:last-child { display: flex; align-items: center; gap: 4px; font-family: var(--sans-en); font-weight: 600; font-size: 9px; color: var(--ink); }
+  .dp-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
+  .dp-bar { width: 36px; height: 4px; background: #F0EDE6; border-radius: 2px; overflow: hidden; flex-shrink: 0; }
+  .dp-bar div { height: 100%; border-radius: 2px; }
+  .dash-rank { display: flex; flex-direction: column; gap: 4px; }
+  .dr-item { display: flex; align-items: center; gap: 6px; font-size: 9px; }
+  .dr-pos { font-family: var(--display-en); font-size: 10px; color: var(--ink-faint); width: 14px; }
+  .dr-name { flex: 1; color: var(--ink-soft); }
+  .dr-tag { font-size: 7px; padding: 1px 4px; border-radius: 2px; flex-shrink: 0; }
+  .dr-tag.high { background: rgba(27,111,74,0.1); color: var(--trust-high); }
+  .dr-tag.mid { background: rgba(27,61,111,0.1); color: var(--accent); }
+  .dr-tag.base { background: rgba(92,75,138,0.1); color: var(--trust-base); }
+  .dr-val { font-family: var(--sans-en); font-weight: 600; color: var(--ink); font-size: 9px; }
+  .dash-ai-item { display: flex; align-items: start; gap: 5px; font-size: 9px; margin-bottom: 5px; line-height: 1.4; }
+  .dash-ai-item:last-child { margin-bottom: 0; }
+  .dai-dot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+
+  /* ════════ Gallery ════════ */
+  .gallery-layout {
+    flex: 1; display: grid;
+    grid-template-columns: 1.1fr 0.65fr 1.25fr;
+    gap: 1.2vw; min-height: 0; overflow: hidden;
+  }
+  /* ── Center: portrait video ── */
+  .gallery-portrait {
+    display: flex; flex-direction: column;
+    min-height: 0; overflow: hidden;
+  }
+  .gp-card {
+    position: relative; overflow: hidden;
+    background: #000; border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer; flex: 1; min-height: 0;
+  }
+  .gp-card video {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+  }
+  /* ── Left: videos (staggered) ── */
+  .gallery-videos {
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 0; overflow: hidden;
+    align-items: flex-start;
+  }
+  .gallery-videos .gv-label {
+    font-family: var(--display-en); font-size: 9px;
+    letter-spacing: 0.18em; color: rgba(212,168,67,0.5);
+    margin-bottom: 2px; flex-shrink: 0;
+  }
+  .gv-card {
+    position: relative; overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    flex: 1; min-height: 0;
+    aspect-ratio: 16/9;
+    max-width: 100%;
+  }
+  .gv-card:nth-child(3) { align-self: flex-end; }
+  .gv-card video {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+  }
+  .gv-card .gc-play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.35); pointer-events: none;
+  }
+  .gv-card .gc-play svg { fill: #D4A843; opacity: 0.8; }
+  .gv-tag {
+    position: absolute; bottom: 5px; left: 6px;
+    font-family: var(--display-en); font-size: 7px;
+    letter-spacing: 0.1em; color: #D4A843;
+    background: rgba(0,0,0,0.7); padding: 2px 6px;
+  }
+  /* ── Right: images (masonry columns) ── */
+  .gallery-images {
+    display: flex; flex-direction: column; gap: 8px;
+    min-height: 0; overflow: hidden;
+  }
+  .gallery-images .gi-label {
+    font-family: var(--display-en); font-size: 9px;
+    letter-spacing: 0.18em; color: rgba(255,255,255,0.35);
+    margin-bottom: 2px; flex-shrink: 0;
+  }
+  .gi-grid {
+    display: flex; flex-direction: column;
+    gap: 5px; flex: 1; overflow: hidden;
+    justify-content: center;
+  }
+  .gi-row {
+    display: flex; gap: 5px;
+  }
+  .gi-card {
+    position: relative; overflow: hidden;
+    background: #111; border: 1px solid rgba(255,255,255,0.05);
+    min-width: 0;
+  }
+  .gi-card img {
+    width: 100%; display: block;
+  }
+  .gi-tag {
+    position: absolute; bottom: 4px; left: 4px;
+    font-size: 7px; letter-spacing: 0.06em;
+    padding: 1px 5px; background: rgba(0,0,0,0.7);
+  }
+  .gi-tag.kos { color: #D4A843; }
+  .gi-tag.koc { color: #F0EDE6; }
+  .gi-tag.koe { color: rgba(255,255,255,0.55); }
+  .gi-tag.brand { color: #A78BFA; }
+
+  /* ════════ P12 Team ════════ */
+  /* ── Team: 三层金字塔 ── */
+  .team-pyramid { flex:1; display:flex; flex-direction:column; gap:12px; justify-content:center; }
+  .team-tier { display:flex; gap:12px; }
+  .team-tier-label {
+    writing-mode:vertical-rl; text-orientation:mixed;
+    font-family:var(--display-en); font-size:9px; letter-spacing:0.18em;
+    color:rgba(212,168,67,0.4); display:flex; align-items:center; justify-content:center;
+    width:22px; flex-shrink:0;
+  }
+  .team-tier-cards { display:flex; gap:12px; flex:1; }
+  /* 通用 card */
+  .tm2 {
+    padding:18px 20px; flex:1;
+    border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.03);
+    position:relative;
+  }
+  .tm2::before {
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+    background:rgba(212,168,67,0.15);
+  }
+  .tm2-role {
+    font-family:var(--display-en); font-size:9px; letter-spacing:0.14em;
+    color:rgba(255,255,255,0.35); margin-bottom:8px;
+  }
+  .tm2-name {
+    font-family:var(--serif-cn); font-weight:900;
+    font-size:clamp(16px,1.5vw,22px); color:#F0EDE6; line-height:1.3; margin-bottom:6px;
+  }
+  .tm2-exp { font-size:11px; color:rgba(255,255,255,0.4); line-height:1.5; }
+  .tm2-brands { font-size:10px; color:rgba(255,255,255,0.3); margin-top:6px; }
+  /* Tier 1: 决策层 — 金色左边条 + 更大 */
+  .team-tier.t1 .tm2 { border-color:rgba(212,168,67,0.15); background:rgba(212,168,67,0.04); }
+  .team-tier.t1 .tm2::before { background:#D4A843; }
+  .team-tier.t1 .tm2-role { color:#D4A843; }
+  .team-tier.t1 .tm2-name { font-size:clamp(18px,1.8vw,26px); }
+  .team-tier.t1 .tm2-exp { color:rgba(255,255,255,0.5); }
+  /* Tier 2: 核心执行 */
+  .team-tier.t2 .tm2::before { background:rgba(212,168,67,0.4); }
+  .team-tier.t2 .tm2-role { color:rgba(212,168,67,0.7); }
+  /* Tier 3: 产能后台 — 更紧凑 */
+  .team-tier.t3 .tm2 { padding:14px 16px; }
+  .team-tier.t3 .tm2-name { font-size:clamp(13px,1.2vw,17px); }
+  /* 人数标签 */
+  .tm2-count-tag {
+    display:inline-block; font-family:var(--display-en); font-size:9px;
+    padding:2px 6px; border-radius:2px; margin-left:6px;
+    background:rgba(212,168,67,0.1); color:#D4A843; vertical-align:middle;
+  }
+  /* 团队合计条 */
+  .team-summary {
+    display:flex; align-items:center; gap:16px;
+    padding:10px 22px; margin-top:4px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .team-summary-num {
+    font-family:var(--display-en); font-weight:900;
+    font-size:clamp(24px,2.2vw,32px); color:#D4A843;
+  }
+  .team-summary-desc { font-size:12px; color:rgba(255,255,255,0.45); }
+
+  /* ════════ P14 Closing ════════ */
+  .closing-stack {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 5vh;
+  }
+  .closing-timeline {
+    display: flex; gap: var(--gap-m); align-items: center;
+    font-family: var(--sans-en); font-size: 12px; color: var(--ink-mute);
+    flex-wrap: wrap; justify-content: center; max-width: 80vw;
+  }
+  .closing-timeline .ct-year {
+    font-family: var(--display-en); font-size: 16px;
+    color: var(--accent); margin-right: 6px;
+  }
+  .closing-timeline .ct-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .closing-timeline .ct-line {
+    width: 40px; height: 1px; background: var(--accent);
+  }
+  .closing-quote {
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(22px, 2.6vw, 36px);
+    line-height: 1.5; max-width: 78vw;
+  }
+  .closing-sub {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.7; max-width: 64vw;
+  }
+
+  /* ════════ P15 Thank You ════════ */
+  .ty-mark {
+    font-family: var(--display-en);
+    font-size: clamp(80px, 12vw, 180px);
+    color: var(--ink); line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .ty-cn {
+    font-family: var(--serif-cn); font-weight: 700;
+    font-size: 22px; margin-top: 2vh; color: var(--ink-soft);
+  }
+  .ty-meta {
+    margin-top: 5vh;
+    font-family: var(--sans-en); font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute);
+  }
+
+  /* ════════ Placeholder ════════ */
+  .placeholder {
+    border: 2px dashed var(--ink-faint);
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: var(--ink-faint);
+    padding: 20px; font-size: 14px; min-height: 120px;
+  }
+  .placeholder::before {
+    content: '⌥ ';
+    font-family: var(--display-en); font-size: 12px; margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <div class="brand">ICC GROUP</div>
+  <button class="topic-pill" id="menuToggle" type="button">捷途 · 智能矩阵提案</button>
+</div>
+
+<div class="slide-menu" id="slideMenu" aria-label="页面目录">
+  <div class="slide-menu-title">Deck Navigation</div>
+</div>
+
+<div class="bottom-bar">
+  <div class="chapter-label" id="chapterLabel">封面</div>
+  <div class="progress-counter"><strong id="currentSlide">01</strong> / <span id="totalSlides">15</span></div>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- ════ P00 Cover ════ -->
+  <section class="slide center p00" data-chapter="封面">
+    <div class="slide-body cover-frame">
+      <div class="cover-kicker">Technical Proposal · 2026</div>
+      <div class="cover-divider"></div>
+      <h1 class="cover-title">不只是内容生产<br>是品牌叙事系统建设</h1>
+      <p class="cover-sub" style="font-size:clamp(18px,1.6vw,24px);">捷途营销智能矩阵账号孵化项目 · 1 个 AIGC 标杆号 + 40 个信任矩阵号</p>
+      <div class="cover-divider"></div>
+      <div class="cover-meta">
+        <span>ICC Group</span>
+        <span>|</span>
+        <span>JETOUR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TOC 目录 ════ -->
+  <section class="slide" data-chapter="目录">
+    <div class="slide-head">
+      <div class="eyebrow">AGENDA</div>
+      <h1 class="h-display" style="font-size:clamp(26px,3vw,42px);">两件事，讲清楚。</h1>
+    </div>
+    <div class="slide-body">
+      <div class="toc-layout">
+        <div class="toc-part part-1">
+          <div class="toc-part-head">
+            <div class="toc-part-label">PART ONE</div>
+            <div class="toc-part-title">捷途 1+40 智能矩阵方案</div>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-label">WHY · 为什么要做</div>
+            <ul class="toc-items">
+              <li><span class="toc-num">01</span><span class="toc-item-text">行业趋势与 AI 变革</span><span class="toc-brief-tag">BRIEF ①</span></li>
+              <li><span class="toc-num">02</span><span class="toc-item-text">我们的路径：信任架构 × AI 引擎</span></li>
+              <li><span class="toc-num">03</span><span class="toc-item-text">道法术器 × 捷途 1+40</span></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-label">HOW · 怎么做</div>
+            <ul class="toc-items">
+              <li><span class="toc-num">04</span><span class="toc-item-text">小捷创想社：AIGC 标杆号运营规划</span><span class="toc-brief-tag">BRIEF ③</span></li>
+              <li><span class="toc-num">05</span><span class="toc-item-text">信任矩阵：40 号分层运营方案</span><span class="toc-brief-tag">BRIEF ⑤</span></li>
+              <li><span class="toc-num">06</span><span class="toc-item-text">AI 生产引擎 × 数据管理系统</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="toc-part part-2">
+          <div class="toc-part-head">
+            <div class="toc-part-label">PART TWO</div>
+            <div class="toc-part-title">为什么是 ICC</div>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-label">CAPABILITY · 能力证明</div>
+            <ul class="toc-items">
+              <li><span class="toc-num">07</span><span class="toc-item-text">Musemine AI 全能力展示</span><span class="toc-brief-tag">BRIEF ④⑥⑦</span></li>
+              <li><span class="toc-num">08</span><span class="toc-item-text">KPI 推演与验收标准</span><span class="toc-brief-tag">BRIEF ⑤</span></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-label">TRUST · 信任背书</div>
+            <ul class="toc-items">
+              <li><span class="toc-num">09</span><span class="toc-item-text">过往案例与服务经验</span><span class="toc-brief-tag">BRIEF ②</span></li>
+              <li><span class="toc-num">10</span><span class="toc-item-text">团队配置 + 增值资源</span><span class="toc-brief-tag">BRIEF ⑧⑨</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P01 行业背景：营销是最后一公里 ════ -->
+  <section class="slide" data-chapter="行业背景">
+    <div class="slide-head">
+      <div class="eyebrow">P 01 · 先看大图</div>
+      <h1 class="h-display" style="font-size:clamp(28px,3.4vw,48px);">营销是<span class="accent-blue">最后一公里</span>。<br>但这一公里的地形，已经变了。</h1>
+    </div>
+    <div class="slide-body" style="gap: var(--gap-m);">
+      <div class="factor-strip">
+        <div class="factor-col">
+          <div class="factor-col-title">External · 外部环境在变</div>
+          <div class="factor-item-row"><span class="fi-num">01</span><span><strong>竞争环境</strong>：价格战第三年，乘用车均价同比再降 <strong>8.2%</strong>——利润压缩倒逼营销提效</span></div>
+          <div class="factor-item-row"><span class="fi-num">02</span><span><strong>消费者心态</strong>：信息过载下决策疲劳加剧，"看了 50 条测评还是不敢下单"——信任门槛空前提高</span></div>
+          <div class="factor-item-row"><span class="fi-num">03</span><span><strong>平台生态</strong>：抖音汽车日均 <strong>42 亿</strong>播放但 CPM 涨 <strong>35%</strong>；小红书笔记增 <strong>67%</strong> 但互动率降 <strong>22%</strong></span></div>
+          <div class="factor-item-row"><span class="fi-num">04</span><span><strong>竞品格局</strong>：理想、比亚迪、蔚来等头部车企 KOX 矩阵已成熟运转，捷途不能缺席</span></div>
+        </div>
+        <div class="factor-center">
+          <div class="factor-arrow">EXTERNAL ↓</div>
+          <div class="battle-box">
+            <div class="bb-label">Battle Interface</div>
+            <div class="bb-title">营销作为最后一公里，<br>是综合博弈的产物</div>
+            <div class="bb-desc">外部环境决定战场，内部能力决定弹药。</div>
+          </div>
+          <div class="factor-arrow">INTERNAL ↑</div>
+        </div>
+        <div class="factor-col">
+          <div class="factor-col-title">Internal · 内部需要哪些能力</div>
+          <div class="factor-item-row"><span class="fi-num">05</span><span><strong>内容策略层</strong>：角色规划 × 选题体系 × 品牌调性管控——决定"说什么"</span></div>
+          <div class="factor-item-row"><span class="fi-num">06</span><span><strong>AI 生产层</strong>：AIGC 流水线 × 数字人 × 多模态素材——决定"产多快"</span></div>
+          <div class="factor-item-row"><span class="fi-num">07</span><span><strong>运营管理层</strong>：40 号排期 × 平台适配 × 舆情响应——决定"跑多稳"</span></div>
+          <div class="factor-item-row"><span class="fi-num">08</span><span><strong>数据闭环层</strong>：效果归因 × A/B 迭代 × ROI 看板——决定"优多准"</span></div>
+        </div>
+      </div>
+      <div class="kox-result">当前看到的最优解 → <strong>KOX 矩阵</strong>——让品牌不再租赁流量，而是<strong style="color:var(--gold);font-size:1.15em;">拥有内容资产</strong></div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-side">8 条因素交叉传导，最终汇聚到同一个出口。</div>
+        <div class="foot-quote">捷途需要的不是"做矩阵号"，是建一套外部能打、内部能接的系统。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P02 AI 趋势：两条腿走路 ════ -->
+  <section class="slide" data-chapter="AI × 趋势">
+    <div class="slide-head">
+      <div class="eyebrow">P 02 · AI 对营销的改变</div>
+      <h1 class="h-display" style="font-size:clamp(28px,3.4vw,48px);">AI 时代的营销，<span class="accent-blue">双轨并行</span>。</h1>
+    </div>
+    <div class="slide-body" style="gap:var(--gap-m);">
+      <div class="ai-context-bar">
+        <div class="acb-stat" style="font-size:clamp(20px,2.4vw,32px);">范式转移</div>
+        <div class="acb-text">AI 正在同时改变营销的两个维度——<strong style="color:var(--paper);">信息传递的效率</strong>和<strong style="color:var(--paper);">意义建构的门槛</strong>。<br>这不是"要不要用 AI"的问题，是品牌竞争的底层逻辑在变。</div>
+      </div>
+      <div class="two-legs" style="flex:1;">
+        <div class="leg-card leg-volume">
+          <div class="leg-num" style="font-size:clamp(18px,1.8vw,24px);">效率轨</div>
+          <div class="leg-title">信息传递</div>
+          <ul class="leg-points">
+            <li>AI 让内容生产和分发的<strong style="color:var(--accent);">边际成本趋近于零</strong>，品牌以前所未有的速度和规模触达消费者</li>
+            <li>理想状态：每一个消费者收到的信息都是<strong style="color:var(--accent);">基于其需求定制化的</strong>——千人千面不再是口号</li>
+            <li>矩阵号的本质就是这条轨道的载体：用多角色、多平台、多场景覆盖不同人群的信息需求</li>
+          </ul>
+          <div class="leg-bottom">用得好，品牌的有效信息能更精准、更高效地触达每一个用户。</div>
+        </div>
+        <div class="leg-card leg-trust">
+          <div class="leg-num" style="font-size:clamp(18px,1.8vw,24px);">信任轨</div>
+          <div class="leg-title">意义建构</div>
+          <ul class="leg-points">
+            <li>当信息爆炸成为常态，消费者对"<strong style="color:var(--gold);">真实的、有温度的叙事</strong>"的渴求持续上升</li>
+            <li>AI 能生产内容，但<strong style="color:var(--gold);">不能生产信任</strong>——人类的信任只给"像真人说话"的声音</li>
+            <li>品牌竞争正在从"谁的声量大"转向"<strong style="color:var(--gold);">谁能构建有意义的叙事</strong>"——这是 AI 替代不了的</li>
+          </ul>
+          <div class="leg-bottom">信任越来越稀缺，能建设意义的品牌才能穿越周期。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-side">两条轨道的交汇点，正是最大的价值空间。</div>
+        <div class="foot-quote">帮品牌在 AI 基础设施上，构建有意义的叙事。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P03 Opening (原 P01) ════ -->
+  <section class="slide p01" data-chapter="立论">
+    <div class="slide-head">
+      <div class="eyebrow">P 03 · 我们先回答一个别人不会问的问题</div>
+      <h1 class="h-display" style="font-size:clamp(28px,3.4vw,48px);">AI 让量不再是问题。<br>但 40 个号说出的话，消费者<span class="accent-blue">凭什么信</span>？</h1>
+    </div>
+    <div class="slide-body">
+      <div class="two-paths">
+        <div class="path-card path-a">
+          <div class="path-label">PATH A · 常规路径</div>
+          <div class="path-title">40 个号 × AI 量产</div>
+          <div class="path-steps">
+            <div class="path-step"><span class="step-arrow">→</span> 批量生成内容</div>
+            <div class="path-step"><span class="step-arrow">→</span> 追热点、堆数量</div>
+            <div class="path-step"><span class="step-arrow">→</span> 1.2 亿曝光 ✓</div>
+            <div class="path-step"><span class="step-arrow">→</span> 年底验收，然后呢？</div>
+          </div>
+          <div class="path-result">声量达标，但信任没沉淀。<br>预算花完，资产归零。</div>
+        </div>
+        <div class="path-vs">VS</div>
+        <div class="path-card path-b">
+          <div class="path-label">PATH B · 我们的路径</div>
+          <div class="path-title">信任架构 × AI 引擎</div>
+          <div class="path-steps">
+            <div class="path-step"><span class="step-arrow">→</span> 先设计信任角色分工</div>
+            <div class="path-step"><span class="step-arrow">→</span> 再让 AI 规模化生产</div>
+            <div class="path-step"><span class="step-arrow">→</span> 1.2 亿曝光 ✓</div>
+            <div class="path-step"><span class="step-arrow">→</span> 每一次曝光都在建信任</div>
+          </div>
+          <div class="path-result">声量达标 + 信任沉淀。<br>40 个号成为品牌长期资产。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">我们选 Path B。接下来告诉你为什么，以及怎么做。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P04 道法术器 × 捷途 1+40 ════ -->
+  <section class="slide" data-chapter="道法术器">
+    <div class="slide-head">
+      <div class="eyebrow">P 04 · 道法术器 × 捷途 1+40</div>
+      <h1 class="h-display" style="font-size:clamp(26px,3vw,42px);">很多公司学 KOX，学到的是<span class="accent-blue">术</span>；<br>真正有效的矩阵，是<span class="accent-blue">道法术器</span>全部对齐。</h1>
+    </div>
+    <div class="slide-body">
+      <div class="tao-row">
+        <div class="tao-card">
+          <div class="tc-kicker">DAO · 道</div>
+          <div class="tc-title">营销的本质是说服，<br>信任是最重要桥梁。</div>
+          <div class="tc-desc">让最接近真相的人，去说最需要被相信的话。</div>
+        </div>
+        <div class="tao-card">
+          <div class="tc-kicker">FA · 法</div>
+          <div class="tc-title">让真实表达<br>可持续、可管控。</div>
+          <div class="tc-desc">内容质检、品牌一致性、数据看板——组织保障让信任不断裂。</div>
+        </div>
+        <div class="tao-card">
+          <div class="tc-kicker">SHU · 术</div>
+          <div class="tc-title">KOX 是"谁来说"<br>的角色矩阵。</div>
+          <div class="tc-desc">不同的角色说不同的话，让对的人影响对的人。</div>
+        </div>
+        <div class="tao-card">
+          <div class="tc-kicker">QI · 器</div>
+          <div class="tc-title">AI 让信任架构<br>第一次可以规模化。</div>
+          <div class="tc-desc">工具决定规模上限，AI 重新定义了这条线。</div>
+        </div>
+      </div>
+      <div class="tao-landing-label">LANDING ON <span>JETOUR 1+40</span> ——</div>
+      <div class="tao-landing">
+        <div class="tl-cell">
+          <div class="tl-tag">道 → 信任分工</div>
+          <strong>1 个标杆号</strong>AIGC 驱动创意，调性锚定品牌科技叙事——情绪、故事、共鸣；<br><strong>40 个矩阵号</strong>三类信息效率型账号，理性资讯、高效触达。
+        </div>
+        <div class="tl-cell">
+          <div class="tl-tag">法 → 双轨体系</div>
+          <strong>小捷创想社</strong>集中资源打爆款；<br><strong>信任矩阵</strong>分层分工稳渗透。<br>两条线各有阵地，一体多面、协同作战。
+        </div>
+        <div class="tl-cell">
+          <div class="tl-tag">术 → 角色矩阵</div>
+          <strong>垂类号</strong> × 专业深度<br><strong>国际号</strong> × 品牌格局<br><strong>三方号</strong> × 社会共识<br>40 号各有使命，不是各自为战。
+        </div>
+        <div class="tl-cell">
+          <div class="tl-tag">器 → AI 引擎</div>
+          <strong>Musemine</strong> 品牌知识注入 → AI 生产 → 人工质检 → 数据反馈。<br>规模化信任生产，现在可以了。
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">接下来按 1 + 40 两条线展开。</div>
+        <div class="foot-side">1 = 小捷创想社（AIGC 标杆号）<br>40 = 信任矩阵（民间友军体系）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P03 Section: 小捷创想社 ════ -->
+  <section class="slide center" data-chapter="1 · 小捷创想社">
+    <div class="slide-body section-divider">
+      <div class="section-num">1</div>
+      <div class="section-label">小捷创想社</div>
+      <div class="section-desc">官方 AIGC 标杆账号 · 集中资源探索爆款模式 · 树立品牌科技形象<br>全年目标：粉丝 ≥10 万 · 月均播放 ≥200 万</div>
+    </div>
+  </section>
+
+  <!-- ════ P05 Account Diagnosis ════ -->
+  <section class="slide" data-chapter="1 · 现状诊断">
+    <div class="slide-head">
+      <div class="eyebrow">P 05 · 小捷创想社现状诊断</div>
+      <h1 class="h-large">79 个粉丝 → 10 万目标：<span class="accent-blue">先看清起点</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="diag-layout">
+        <!-- Row 1: Metrics full-width -->
+        <div class="diag-metrics">
+          <div class="dm-metric">
+            <div class="dm-val">79</div>
+            <div class="dm-label">抖音粉丝</div>
+          </div>
+          <div class="dm-metric">
+            <div class="dm-val">6,078</div>
+            <div class="dm-label">总获赞</div>
+            <div class="dm-sub">54% 来自单条爆款</div>
+          </div>
+          <div class="dm-metric neutral">
+            <div class="dm-val">8</div>
+            <div class="dm-label">发布作品</div>
+            <div class="dm-sub">双平台同内容</div>
+          </div>
+          <div class="dm-metric neutral">
+            <div class="dm-val" style="font-size:16px;line-height:1.3;">同内容<br><span style="color:var(--crisis);">≠</span>同爆款</div>
+            <div class="dm-label">双平台表现差异</div>
+            <div class="dm-sub">各平台热门内容不同</div>
+          </div>
+        </div>
+        <!-- Row 2: Phones + Findings -->
+        <div class="phone-pair">
+          <div class="phone-wrap">
+            <div class="phone-frame">
+              <img src="2049a62d349bb915b7ec1896cc6babc7.jpg" alt="小捷创想社 抖音截图">
+            </div>
+            <div class="phone-label">抖音</div>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone-frame">
+              <img src="078e406531a821858698e89deee61b76.jpg" alt="小捷创想社 视频号截图">
+            </div>
+            <div class="phone-label">视频号</div>
+          </div>
+        </div>
+        <div class="diag-findings">
+          <div class="finding-card">
+            <div class="fc-num">Finding 01</div>
+            <div class="fc-title">节庆依赖型内容</div>
+            <div class="fc-desc">8 条内容几乎全围绕春节/冬至节点，无常态化更新节奏</div>
+          </div>
+          <div class="finding-card">
+            <div class="fc-num">Finding 02</div>
+            <div class="fc-title">品牌标语 > 内容表达</div>
+            <div class="fc-desc">"一路捷途"出现 5/8 条，输出的是"品牌感"多于"内容感"</div>
+          </div>
+          <div class="finding-card positive">
+            <div class="fc-num">Potential</div>
+            <div class="fc-title">AI 美学已具备</div>
+            <div class="fc-desc">AIGC 视觉质感在线，但未转化为创意惊喜和情绪高点</div>
+          </div>
+          <div class="finding-card">
+            <div class="fc-num">Finding 03</div>
+            <div class="fc-title">无栏目 · 无节奏 · 无互动</div>
+            <div class="fc-desc">缺固定栏目 IP、稳定更新频率和用户参与机制</div>
+          </div>
+        </div>
+        <!-- Row 3: Verdict full-width -->
+        <div class="diag-verdict">
+          <div class="dv-arrow">→</div>
+          <div><strong>数据基础薄弱，但 AI 视觉质感已具备</strong>——问题不在能力，在策略。接下来给出我们的解法。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P06 Repositioning + Growth ════ -->
+  <section class="slide" data-chapter="1 · 重新定位">
+    <div class="slide-head">
+      <div class="eyebrow">P 06 · 重新定位 × 增长路径</div>
+      <h1 class="h-large">从"品牌发布窗口"变成<span class="accent-blue">让人追更的 AI 剧场</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="reposition-layout">
+        <div class="ip-panel">
+          <div>
+            <div class="ip-kicker">WHY · 为什么做无限流剧场</div>
+            <p style="color:rgba(242,237,226,0.55);font-size:10px;line-height:1.55;margin-top:0.6vh;">抖音近一周 TOP 10 互动视频中 <strong style="color:#D4A843">5 条为 AIGC 剧情向</strong>——情绪共振 &gt; 信息密度。品牌向内容天然"被划走"，用户追的是故事，不是产品手册。</p>
+            <div class="ip-kicker" style="margin-top:1.4vh;">WHAT · 核心 IP</div>
+            <div class="ip-title">捷途时空档案</div>
+            <p style="color:rgba(242,237,226,0.8);font-size:11px;line-height:1.6;margin-top:0.5vh;">一个数字人驾驶捷途穿越不同时空的<strong style="color:#D4A843">无限流 AI 短剧</strong>。丝绸之路 · 赛博都市 · 侏罗纪荒野 · 未来火星殖民地——每集独立故事，集与集暗线串联，悬念驱动追更。</p>
+            <div class="ip-kicker" style="margin-top:1.4vh;">HOW · 四线内容矩阵</div>
+          </div>
+          <div class="ip-mix">
+            <div class="ip-mix-item main">
+              <span class="mix-pct">50%</span>
+              <div><strong>时空档案 · AI 短剧</strong><span class="mix-sub">EP01 丝绸之路商队 → EP02 侏罗纪峡谷 → EP03 赛博暗巷…每集 60-90s，悬疑冒险 × 穿越，情绪驱动追更</span></div>
+            </div>
+            <div class="ip-mix-item">
+              <span class="mix-pct">25%</span>
+              <div><strong>旅行图鉴</strong><span class="mix-sub">AI 越野大片：独库公路 · 川藏 318 · 阿拉善——与短剧共享世界观，视觉种草</span></div>
+            </div>
+            <div class="ip-mix-item">
+              <span class="mix-pct">15%</span>
+              <div><strong>科技解密</strong><span class="mix-sub">"如果让 AI 解释 800V 快充"——用剧中角色讲参数，植入不说教</span></div>
+            </div>
+            <div class="ip-mix-item">
+              <span class="mix-pct">10%</span>
+              <div><strong>热点快反</strong><span class="mix-sub">节日/赛事/社会热点 · 24h 快速出片 · 评论区互动拉新</span></div>
+            </div>
+          </div>
+          <div class="ip-bottom-bar">月均 <strong>~10</strong> 条 · 年产 <strong>~120</strong> 条 · 双平台同步分发</div>
+        </div>
+        <div class="p06-right">
+          <div class="cadence-panel">
+            <div class="cadence-grid">
+              <div class="cadence-row header"><div>内容线</div><div>占比</div><div>月产量</div><div>定位</div></div>
+              <div class="cadence-row"><div class="cr-name">时空档案 · AI 短剧<small>悬疑冒险 × 穿越设定</small></div><div class="cr-count">50%</div><div class="cr-cycle">~5 条</div><div class="cr-quality"><span class="cr-tag boom">爆款驱动</span></div></div>
+              <div class="cadence-row"><div class="cr-name">旅行图鉴<small>AI 越野大片 · 共享世界观</small></div><div class="cr-count">25%</div><div class="cr-cycle">~3 条</div><div class="cr-quality"><span class="cr-tag fine">品质沉淀</span></div></div>
+              <div class="cadence-row"><div class="cr-name">科技解密<small>用故事讲参数，剧情植入</small></div><div class="cr-count">15%</div><div class="cr-cycle">~1 条</div><div class="cr-quality"><span class="cr-tag std">信任建设</span></div></div>
+              <div class="cadence-row"><div class="cr-name">热点快反<small>节日/赛事 · 用户互动</small></div><div class="cr-count">10%</div><div class="cr-cycle">~1 条</div><div class="cr-quality"><span class="cr-tag fast">快速响应</span></div></div>
+            </div>
+          </div>
+          <div class="storyboard-panel">
+            <div class="sb-label">EP02 侏罗纪峡谷 · 制作板 DEMO</div>
+            <img src="捷途无限流-侏罗纪故事版.png" alt="捷途时空档案 EP02 侏罗纪峡谷 故事板">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P06b Video Demo ════ -->
+  <section class="slide" data-chapter="1 · 重新定位">
+    <div class="slide-head" style="position:relative;z-index:1;">
+      <div class="eyebrow" style="color:rgba(242,237,226,0.5);">DEMO · 无限流 AI 短剧样片</div>
+    </div>
+    <div class="slide-body" style="padding-bottom:0;">
+      <div class="video-cinema">
+        <div class="vc-label">AIGC PRODUCTION DEMO</div>
+        <div class="video-wrap" onclick="const v=this.querySelector('video');const o=this.querySelector('.video-play-overlay');if(v.paused){v.play();o.classList.add('hidden')}else{v.pause();o.classList.remove('hidden')}">
+          <video preload="metadata" src="无限流视频demo-捷途.mp4"></video>
+          <div class="video-play-overlay">
+            <div class="vpo-btn"><svg width="28" height="28" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+            <div class="vpo-hint">点击播放 · Click to Play</div>
+          </div>
+        </div>
+        <div class="vc-title">「捷途时空档案」EP03 · 明日世界</div>
+        <div class="vc-ep">60-90s AIGC SHORT FILM · 100% AI GENERATED</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P06c AIGC 全流程拆解 ════ -->
+  <section class="slide" data-chapter="1 · 制作流程">
+    <div class="slide-head">
+      <div class="eyebrow">P 06c · AIGC 全流程拆解 · 从脚本到成片</div>
+      <h1 class="h-large">不是"用 AI 生成一下"，是<span class="accent-blue">五步工业化管线</span></h1>
+    </div>
+    <div class="slide-body" style="gap: 12px;">
+      <div class="fc">
+        <div class="fc-nd nd-start">Brief + 品牌知识库 + 车型 Heritage 资产</div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd nd-ai">Claude / ChatGPT 脚本草案 + Musemine 选题匹配</div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd">人工改稿定稿 + 创意方向确认</div>
+        <div class="fc-vl"></div>
+        <div class="fc-grp">
+          <div class="fc-nd nd-ai">GPT img-2 / NanoBanana<br>车型 + 场景 AI 出图</div>
+          <div class="fc-nd nd-ai">Suno / ElevenLabs<br>AI 配音配乐</div>
+          <div class="fc-nd">品牌素材库调取<br>车型 Hero + Logo</div>
+        </div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd">镜头表匹配 · 素材排序组织</div>
+        <div class="fc-vl"></div>
+        <div class="fc-grp">
+          <div class="fc-nd nd-ai">可灵 Kling<br>图生视频 I2V</div>
+          <div class="fc-nd nd-ai">TapNow / LibTV / 即梦<br>文生视频 T2V</div>
+          <div class="fc-nd nd-ai">Pika<br>镜头运动 + 转场</div>
+        </div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd">DaVinci 剪辑合成 · 铺 Master 音轨</div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd">After Effects 品牌包装 · 字幕 · 片头片尾</div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd" style="border-color:#b33;">品牌一致性三审 + 法务合规校验</div>
+        <div class="fc-vl"></div>
+        <div class="fc-nd nd-end">多平台适配发布 · 抖音 / 视频号 / 小红书</div>
+      </div>
+      <div class="pipe-stats">
+        <div class="pipe-stat"><div class="pipe-stat-num">3-5 天</div><div class="pipe-stat-label">AIGC 短片制作周期</div></div>
+        <div class="pipe-stat"><div class="pipe-stat-num">vs 2-4 周</div><div class="pipe-stat-label">传统实拍同等质感</div></div>
+        <div class="pipe-stat"><div class="pipe-stat-num">60-90s</div><div class="pipe-stat-label">单条成片时长</div></div>
+        <div class="pipe-stat"><div class="pipe-stat-num">~1/5</div><div class="pipe-stat-label">成本约为传统实拍</div></div>
+        <div class="pipe-stat"><div class="pipe-stat-num">95%+</div><div class="pipe-stat-label">品牌一致性合格率</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P06 Section: 40 矩阵 ════ -->
+  <section class="slide center" data-chapter="40 · 信任矩阵">
+    <div class="slide-body section-divider">
+      <div class="section-num">40</div>
+      <div class="section-label">信任矩阵</div>
+      <div class="section-desc">"无关联"民间友军 · 舆论战场的战略储备力量<br>全年目标：1.2 亿曝光 · 分层粉丝 KPI · 关键时刻同频共振</div>
+    </div>
+  </section>
+
+  <!-- ════ P07 Trust Matrix ════ -->
+  <section class="slide" data-chapter="40 · 角色分配">
+    <div class="slide-head">
+      <div class="eyebrow">P 07 · 40 号的信任角色分配</div>
+      <h1 class="h-large">不是 40 个号各自为战，是<span class="accent-blue">三层信任网络</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="matrix-grid">
+        <!-- Tier 1: 垂类 -->
+        <div class="matrix-tier">
+          <div class="tier-label high">
+            <div class="tl-trust">HIGH TRUST</div>
+            <div class="tl-name">"懂行的朋友"</div>
+            <div class="tl-count">10 ACCOUNTS</div>
+            <div class="tl-rule">本品 ≥ 90%</div>
+          </div>
+          <div class="tier-accounts cols-4">
+            <div class="acct-card digital"><div class="ac-type">数字人 ×3</div><div class="ac-name">参数深度解读</div><div class="ac-desc">AI 数字人出镜 · 技术可视化</div></div>
+            <div class="acct-card news"><div class="ac-type">新闻快剪 ×2</div><div class="ac-name">新车快讯</div><div class="ac-desc">行业动态 · 快速跟进</div></div>
+            <div class="acct-card compare"><div class="ac-type">对比/榜单 ×3</div><div class="ac-name">横评测试</div><div class="ac-desc">竞品对比 · 数据说话</div></div>
+            <div class="acct-card review"><div class="ac-type">视频解读 ×2</div><div class="ac-name">深度体验</div><div class="ac-desc">用车真实视角 · 场景化</div></div>
+          </div>
+        </div>
+
+        <!-- Tier 2: 国际 -->
+        <div class="matrix-tier">
+          <div class="tier-label mid">
+            <div class="tl-trust">MID TRUST</div>
+            <div class="tl-name">"见过世面的人"</div>
+            <div class="tl-count">9 ACCOUNTS</div>
+            <div class="tl-rule">本品 ≥ 90%</div>
+          </div>
+          <div class="tier-accounts cols-4">
+            <div class="acct-card digital"><div class="ac-type">数字人 ×4</div><div class="ac-name">全球车市播报</div><div class="ac-desc">AI 主播 · 海外视角</div></div>
+            <div class="acct-card news"><div class="ac-type">新闻快剪 ×3</div><div class="ac-name">出海观察</div><div class="ac-desc">品牌出海 · 国际动态</div></div>
+            <div class="acct-card compare"><div class="ac-type">对比/榜单 ×1</div><div class="ac-name">全球车型对比</div><div class="ac-desc">国际竞品 · 跨市场参照</div></div>
+            <div class="acct-card review"><div class="ac-type">视频解读 ×1</div><div class="ac-name">国际试驾</div><div class="ac-desc">海外路况 · 国际视野</div></div>
+          </div>
+        </div>
+
+        <!-- Tier 3: 三方 -->
+        <div class="matrix-tier">
+          <div class="tier-label base">
+            <div class="tl-trust">BASE TRUST</div>
+            <div class="tl-name">"路人的<br>真实反应"</div>
+            <div class="tl-count">21 ACCOUNTS</div>
+            <div class="tl-rule">70%+ 无关联</div>
+          </div>
+          <div class="tier-accounts cols-4">
+            <div class="acct-card digital"><div class="ac-type">数字人 ×3</div><div class="ac-name">社会热点类</div><div class="ac-desc">中立视角 · 事实阐述</div></div>
+            <div class="acct-card news"><div class="ac-type">新闻快剪 ×8</div><div class="ac-name">汽车资讯类</div><div class="ac-desc">行业新闻 · 快速跟进</div></div>
+            <div class="acct-card compare"><div class="ac-type">对比/榜单 ×6</div><div class="ac-name">选车参谋类</div><div class="ac-desc">对比榜单 · 购车指南</div></div>
+            <div class="acct-card review"><div class="ac-type">视频解读 ×4</div><div class="ac-name">生活方式类</div><div class="ac-desc">旅行 / 户外 / 家庭</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">双平台同步分发：抖音 + 视频号 &nbsp;·&nbsp; 形式合计：数字人 10 / 快剪 13 / 对比 10 / 解读 7</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P08 Information Journey ════ -->
+  <section class="slide" data-chapter="40 · 信息效率">
+    <div class="slide-head">
+      <div class="eyebrow">P 08 · 信息效率 × 信任传导</div>
+      <h1 class="h-large">用户想知道什么，就有一个<span class="accent-blue">"无关联"的号</span>在那里等他</h1>
+    </div>
+    <div class="slide-body">
+      <div class="journey-grid">
+        <div class="journey-stage">
+          <div class="js-phase">Stage 1 · 认知</div>
+          <div class="js-question">"这啥牌子？"</div>
+          <div class="js-mind">还没听说过捷途，但在国际内容里反复看到了它</div>
+          <div class="js-search-row"><span class="jsr-label">用户在看</span><span class="jsr-text">国产车出海 · 全球汽车格局 · 海外车评</span></div>
+          <div class="js-accounts"><div class="js-acct-label">谁在等他</div>
+            <span class="jsa-tag intl">国际号 · 出海叙事</span>
+            <span class="jsa-tag intl">全球车市播报</span>
+          </div>
+        </div>
+        <div class="journey-stage">
+          <div class="js-phase">Stage 2 · 好奇</div>
+          <div class="js-question">"好像还不错"</div>
+          <div class="js-mind">开始注意到捷途，在资讯流里频繁刷到相关内容</div>
+          <div class="js-search-row"><span class="jsr-label">用户在看</span><span class="jsr-text">汽车新闻 · 新车发布 · 行业趋势</span></div>
+          <div class="js-accounts"><div class="js-acct-label">谁在等他</div>
+            <span class="jsa-tag neutral">三方 · 新闻快剪</span>
+            <span class="jsa-tag neutral">三方 · 社会热点</span>
+          </div>
+        </div>
+        <div class="journey-stage">
+          <div class="js-phase">Stage 3 · 对比</div>
+          <div class="js-question">"和 XX 比如何"</div>
+          <div class="js-mind">进入主动研究，搜索参数和对比内容</div>
+          <div class="js-search-row"><span class="jsr-label">用户在看</span><span class="jsr-text">SUV 对比 · 车型榜单 · 参数解读</span></div>
+          <div class="js-accounts"><div class="js-acct-label">谁在等他</div>
+            <span class="jsa-tag vertical">垂类 · 对比/榜单</span>
+            <span class="jsa-tag neutral">三方 · 选车参谋</span>
+            <span class="jsa-tag vertical">垂类 · 数字人</span>
+          </div>
+        </div>
+        <div class="journey-stage">
+          <div class="js-phase">Stage 4 · 决策</div>
+          <div class="js-question">"买不买？"</div>
+          <div class="js-mind">已倾向捷途，需要真实体验来下定决心</div>
+          <div class="js-search-row"><span class="jsr-label">用户在看</span><span class="jsr-text">车主真实体验 · 提车日记 · 购车指南</span></div>
+          <div class="js-accounts"><div class="js-acct-label">谁在等他</div>
+            <span class="jsa-tag vertical">垂类 · 深度解读</span>
+            <span class="jsa-tag neutral">三方 · 生活方式</span>
+          </div>
+        </div>
+      </div>
+      <div class="journey-contrast">
+        <div class="jc-card old">传统：1 个品牌号广播 → 用户得主动来找你 → 找到了也未必信</div>
+        <div class="jc-card new"><strong>矩阵：</strong>40 个号布局在决策路径上 → 信息主动找到用户 → "无关联" = 天然可信</div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">给用户看他想看的信息，就是效率，就是信任。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P08b 年度选题日历 + 对标账号 ════ -->
+  <section class="slide" data-chapter="选题节奏">
+    <div class="slide-head">
+      <div class="eyebrow">P 08b · 年度选题节奏 × 对标账号</div>
+      <h1 class="h-large">12 个月有节奏，每一期<span class="accent-blue">有据可循</span></h1>
+    </div>
+    <div class="slide-body" style="gap: 10px;">
+      <div class="calendar-grid">
+        <div class="cal-cell"><div class="cal-month">JAN</div><div class="cal-theme">开年悬念季</div><div class="cal-detail">EP01 首发 · 春节返乡场景 · 年度车型预测</div><div class="cal-tag">春节热点</div></div>
+        <div class="cal-cell"><div class="cal-month">FEB</div><div class="cal-theme">新春特辑</div><div class="cal-detail">春节自驾故事 · AI 贺岁视频 · 销量开门红盘点</div><div class="cal-tag">情绪共鸣</div></div>
+        <div class="cal-cell"><div class="cal-month">MAR</div><div class="cal-theme">春季上新</div><div class="cal-detail">新车型预热 · 横评对比 · 国际车展前瞻</div><div class="cal-tag">车型上市</div></div>
+        <div class="cal-cell"><div class="cal-month">APR</div><div class="cal-theme">北京车展月</div><div class="cal-detail">车展全覆盖 · 竞品快评 · AI 实时混剪</div><div class="cal-tag">行业大事件</div></div>
+        <div class="cal-cell"><div class="cal-month">MAY</div><div class="cal-theme">旅行图鉴季</div><div class="cal-detail">五一自驾线路 · 越野场景 · 用户 UGC 共创</div><div class="cal-tag">场景种草</div></div>
+        <div class="cal-cell"><div class="cal-month">JUN</div><div class="cal-theme">年中冲刺</div><div class="cal-detail">618 购车指南 · 半年销量盘点 · 口碑汇总</div><div class="cal-tag">转化导向</div></div>
+        <div class="cal-cell"><div class="cal-month">JUL</div><div class="cal-theme">科技解密月</div><div class="cal-detail">800V 技术拆解 · AI 参数解读 · 黑科技盘点</div><div class="cal-tag">信任建设</div></div>
+        <div class="cal-cell"><div class="cal-month">AUG</div><div class="cal-theme">出海叙事</div><div class="cal-detail">海外市场表现 · 国际用户评测 · 全球车型对标</div><div class="cal-tag">品牌向上</div></div>
+        <div class="cal-cell"><div class="cal-month">SEP</div><div class="cal-theme">秋季新品</div><div class="cal-detail">成都车展 · 改款/新配置解读 · 竞品深度对比</div><div class="cal-tag">车型上市</div></div>
+        <div class="cal-cell"><div class="cal-month">OCT</div><div class="cal-theme">国庆自驾季</div><div class="cal-detail">长途自驾实测 · 旅行图鉴密集更新 · 用车场景</div><div class="cal-tag">场景种草</div></div>
+        <div class="cal-cell"><div class="cal-month">NOV</div><div class="cal-theme">年终盘点预热</div><div class="cal-detail">广州车展 · 年度车型评选 · 双11 购车攻略</div><div class="cal-tag">转化导向</div></div>
+        <div class="cal-cell"><div class="cal-month">DEC</div><div class="cal-theme">年度收官</div><div class="cal-detail">年度 TOP10 · 销量终榜 · 次年趋势前瞻</div><div class="cal-tag">数据复盘</div></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: 24px;">
+        <div style="flex:1;">
+          <div style="font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-family:var(--display-en); margin-bottom:6px;">Benchmark Accounts · 可对标账号</div>
+          <div class="benchmark-row">
+            <div class="bm-chip"><strong>数字人</strong>　柳夜熙 · 赛博朋克风</div>
+            <div class="bm-chip"><strong>新闻快剪</strong>　DearAuto · 30s 车圈快讯</div>
+            <div class="bm-chip"><strong>对比榜单</strong>　懂车帝测评 · 数据驱动</div>
+            <div class="bm-chip"><strong>视频解读</strong>　大飙车 · 深度技术流</div>
+            <div class="bm-chip"><strong>生活方式</strong>　房琪kiki · 场景叙事</div>
+            <div class="bm-chip"><strong>国际视角</strong>　全球自驾日记 · 出海对标</div>
+          </div>
+        </div>
+        <div style="text-align:right; font-size:13px; color:var(--ink-mute); white-space:nowrap;">
+          小捷创想社月产 ~10 条<br>40 号矩阵月产 ~300 条<br><strong style="color:var(--accent);">全年 ~3,700 条内容</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P09 AI Engine ════ -->
+  <section class="slide" data-chapter="AI 引擎">
+    <div class="slide-head">
+      <div class="eyebrow">P 09 · AI 生产引擎</div>
+      <h1 class="h-large">7,300 条/年——纯人工不可能保质，纯 AI 不可能保真。<br><span class="accent-blue">方法论负责信任，AI 负责规模。</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="engine-flow">
+        <div class="flow-pipeline">
+          <div class="flow-step"><div class="fs-icon">📡</div><div class="fs-name">热点洞察</div><div class="fs-desc">实时监测 · 智能筛选 · 趋势预判</div></div>
+          <div class="flow-step"><div class="fs-icon">🎯</div><div class="fs-name">选题分配</div><div class="fs-desc">按角色匹配 · 按信任层级分发</div></div>
+          <div class="flow-step highlight"><div class="fs-icon">✍️</div><div class="fs-name">脚本生成</div><div class="fs-desc">同一事件 → 不同角色 → 不同角度/语气</div></div>
+          <div class="flow-step"><div class="fs-icon">🎬</div><div class="fs-name">素材制作</div><div class="fs-desc">AI 视频 · 数字人 · 美图 · 快剪</div></div>
+          <div class="flow-step"><div class="fs-icon">✅</div><div class="fs-name">质检审核</div><div class="fs-desc">品牌一致性 · 信息准确性 · 合规校验</div></div>
+          <div class="flow-step"><div class="fs-icon">📤</div><div class="fs-name">发布排期</div><div class="fs-desc">多平台分发 · 时间节奏编排</div></div>
+        </div>
+
+        <div class="engine-demo">
+          <div class="ed-title">同一热点 × 三种信任角色 = 三种内容</div>
+          <div class="demo-split">
+            <div class="demo-card"><div class="dm-role">垂类号 · 懂行的朋友</div><div class="dm-title">深度技术解读</div><div class="dm-body">专业参数分析、与竞品详细对比、技术原理讲解——建立专业信任</div></div>
+            <div class="demo-card"><div class="dm-role">国际号 · 见过世面的人</div><div class="dm-title">全球视野点评</div><div class="dm-body">海外同级对标、国际市场表现、品牌全球化格局——拉升品牌认知</div></div>
+            <div class="demo-card"><div class="dm-role">三方号 · 路人的真实反应</div><div class="dm-title">生活场景切入</div><div class="dm-body">通勤对比、家庭用车、购车预算——以生活语言降低决策门槛</div></div>
+          </div>
+        </div>
+
+        <div class="engine-stats">
+          <div class="engine-stat"><div class="es-num">20+</div><div class="es-label">条/天产能<br>（41 号 × 隔日更）</div></div>
+          <div class="engine-stat"><div class="es-num">2h</div><div class="es-label">热点响应<br>（从发现到成片）</div></div>
+          <div class="engine-stat"><div class="es-num">3</div><div class="es-label">同一事件<br>× 三种角色输出</div></div>
+          <div class="engine-stat"><div class="es-num">24/7</div><div class="es-label">监测与排期<br>全自动运转</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ Dashboard ════ -->
+  <section class="slide" data-chapter="数据看板">
+    <div class="slide-head">
+      <div class="eyebrow">P 10 · 1+40 矩阵数据看板</div>
+      <h1 class="h-large">甲方随时可查 · 双平台实时同步 · <span class="accent-blue">一个看板管 41 个号</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="dash-frame">
+        <!-- Sidebar -->
+        <nav class="dash-nav">
+          <div class="dash-brand">
+            <div style="font-family:var(--display-en);font-size:10px;letter-spacing:0.15em;color:var(--gold);line-height:1;">JETOUR</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.3);margin-top:2px;">Matrix · Musemine</div>
+          </div>
+          <div class="dash-nav-links">
+            <a class="dn-item active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>项目总览</a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>41 号矩阵</a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM16 2v4M8 2v4M3 10h18"/></svg>内容排期<span class="dn-badge">12</span></a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>数据中心</a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>KPI 看板</a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>周/月报</a>
+            <a class="dn-item"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI 助手</a>
+          </div>
+          <div class="dash-nav-foot">
+            <span style="font-size:8px;color:rgba(255,255,255,0.25);">Powered by</span>
+            <span style="font-family:var(--display-en);font-size:9px;letter-spacing:0.12em;color:var(--gold);">MUSEMINE</span>
+          </div>
+        </nav>
+
+        <!-- Main content area -->
+        <div class="dash-main">
+          <!-- Top bar -->
+          <div class="dash-topbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:12px;font-weight:600;color:#1A1A2E;">项目总览</span>
+              <span style="font-size:9px;color:#9A9690;">2026年7月 · 第28周</span>
+              <span style="width:5px;height:5px;border-radius:50%;background:#4ADE80;display:inline-block;margin-left:2px;"></span>
+              <span style="font-size:8px;color:#4ADE80;">LIVE</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <span class="dtb-pill">7D</span>
+              <span class="dtb-pill active">30D</span>
+              <span class="dtb-pill">90D</span>
+            </div>
+          </div>
+
+          <!-- Metric cards -->
+          <div class="dash-metrics">
+            <div class="dash-mc">
+              <div class="dash-mc-icon" style="background:rgba(27,111,74,0.08);">
+                <svg viewBox="0 0 24 24" stroke="#1B6F4A"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="dash-mc-label">矩阵总曝光</div>
+              <div class="dash-mc-val">4,280<span style="font-size:10px;color:#9A9690;font-family:var(--sans-cn);">万</span></div>
+              <div class="dash-mc-sub">目标 1.2亿 · <span style="color:var(--trust-high);">达成 35.6%</span></div>
+              <div class="dash-mc-split">
+                <span><span class="spl-dot" style="background:#111;"></span>抖音 2,680W</span>
+                <span><span class="spl-dot" style="background:#07C160;"></span>视频号 1,600W</span>
+              </div>
+            </div>
+            <div class="dash-mc">
+              <div class="dash-mc-icon" style="background:rgba(27,61,111,0.08);">
+                <svg viewBox="0 0 24 24" stroke="#1B3D6F"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <div class="dash-mc-label">累计发布</div>
+              <div class="dash-mc-val">2,847<span style="font-size:10px;color:#9A9690;font-family:var(--sans-cn);">条</span></div>
+              <div class="dash-mc-sub">本月 +386 · 月均目标 360</div>
+              <div class="dash-mc-split">
+                <span>主号 12 条</span>
+                <span>矩阵 374 条</span>
+              </div>
+            </div>
+            <div class="dash-mc">
+              <div class="dash-mc-icon" style="background:rgba(156,122,42,0.08);">
+                <svg viewBox="0 0 24 24" stroke="#9C7A2A"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="dash-mc-label">矩阵总粉丝</div>
+              <div class="dash-mc-val">48.7<span style="font-size:10px;color:#9A9690;font-family:var(--sans-cn);">万</span></div>
+              <div class="dash-mc-sub">双平台合计 · <span style="color:var(--trust-high);">▲ 12.3%</span></div>
+              <div class="dash-mc-split">
+                <span>抖音 29.2W</span>
+                <span>视频号 19.5W</span>
+              </div>
+            </div>
+            <div class="dash-mc">
+              <div class="dash-mc-icon" style="background:rgba(181,18,27,0.06);">
+                <svg viewBox="0 0 24 24" stroke="#B5121B"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="dash-mc-label">平均互动率</div>
+              <div class="dash-mc-val">4.7<span style="font-size:10px;color:#9A9690;font-family:var(--sans-cn);">%</span></div>
+              <div class="dash-mc-sub">行业均值 2.1% · <span style="color:var(--trust-high);">超出 2.2×</span></div>
+              <div class="dash-mc-split">
+                <span>垂类 6.8%</span>
+                <span>国际 4.2%</span>
+                <span>三方 3.9%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Trust tier progress + Platform KPI -->
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <div class="dc-head"><h4>信任分层运营达成</h4><span class="dc-tag" style="background:rgba(27,111,74,0.08);color:var(--trust-high);">本月</span></div>
+              <div class="dc-body">
+                <div class="dash-tier"><span class="dt-label">🎨 主号<small>×1</small></span><div class="dt-track"><div class="dt-fill" style="width:85%;background:var(--gold);"></div></div><span class="dt-pct">85%</span></div>
+                <div class="dash-tier"><span class="dt-label">垂类号<small>×10</small></span><div class="dt-track"><div class="dt-fill" style="width:72%;background:var(--trust-high);"></div></div><span class="dt-pct">72%</span></div>
+                <div class="dash-tier"><span class="dt-label">国际号<small>×9</small></span><div class="dt-track"><div class="dt-fill" style="width:58%;background:var(--accent);"></div></div><span class="dt-pct">58%</span></div>
+                <div class="dash-tier"><span class="dt-label">三方号<small>×21</small></span><div class="dt-track"><div class="dt-fill" style="width:45%;background:var(--trust-base);"></div></div><span class="dt-pct">45%</span></div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dc-head"><h4>双平台 KPI 达成</h4><span style="font-size:9px;color:#9A9690;">粉丝 / 曝光 / 互动</span></div>
+              <div class="dc-body" style="padding:3px 10px 6px;">
+                <table class="dash-table">
+                  <thead><tr><th>平台</th><th>粉丝</th><th>曝光</th><th>互动率</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="dp-dot" style="background:#111;"></span>抖音</td><td>29.2W / 50W</td><td>2,680W</td><td><div class="dp-bar"><div style="width:58%;background:var(--accent);"></div></div>4.9%</td></tr>
+                    <tr><td><span class="dp-dot" style="background:#07C160;"></span>视频号</td><td>19.5W / 30W</td><td>1,600W</td><td><div class="dp-bar"><div style="width:64%;background:#07C160;"></div></div>4.4%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Trend + Top accounts + AI alerts -->
+          <div class="dash-grid-3">
+            <div class="dash-card">
+              <div class="dc-head"><h4>30天曝光趋势</h4><span style="font-size:8px;color:var(--trust-high);font-weight:500;">▲ 35.6%</span></div>
+              <div class="dc-body" style="padding:4px 10px 2px;">
+                <svg viewBox="0 0 300 55" style="width:100%;height:auto;" preserveAspectRatio="none">
+                  <defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.12"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+                  <line x1="0" y1="14" x2="300" y2="14" stroke="#F0EDE6" stroke-width="0.5"/>
+                  <line x1="0" y1="28" x2="300" y2="28" stroke="#F0EDE6" stroke-width="0.5"/>
+                  <line x1="0" y1="42" x2="300" y2="42" stroke="#F0EDE6" stroke-width="0.5"/>
+                  <path d="M0,45 L10,43 L20,41 L30,42 L40,38 L50,36 L60,37 L70,33 L80,31 L90,34 L100,29 L110,26 L120,28 L130,23 L140,21 L150,18 L160,20 L170,16 L180,14 L190,15 L200,12 L210,10 L220,13 L230,8 L240,10 L250,6 L260,8 L270,5 L280,7 L290,4 L300,5 L300,55 L0,55Z" fill="url(#dg1)"/>
+                  <path d="M0,45 L10,43 L20,41 L30,42 L40,38 L50,36 L60,37 L70,33 L80,31 L90,34 L100,29 L110,26 L120,28 L130,23 L140,21 L150,18 L160,20 L170,16 L180,14 L190,15 L200,12 L210,10 L220,13 L230,8 L240,10 L250,6 L260,8 L270,5 L280,7 L290,4 L300,5" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+                  <circle cx="150" cy="18" r="2" fill="var(--gold)"/><text x="150" y="14" fill="var(--gold)" font-size="5" text-anchor="middle">爆款</text>
+                  <circle cx="250" cy="6" r="2" fill="var(--gold)"/><text x="250" y="2" fill="var(--gold)" font-size="5" text-anchor="middle">爆款</text>
+                  <circle cx="300" cy="5" r="2" fill="var(--accent)"/><circle cx="300" cy="5" r="4" fill="var(--accent)" opacity="0.2"/>
+                </svg>
+                <div style="display:flex;justify-content:space-between;font-size:7px;color:#9A9690;margin-top:1px;font-family:var(--sans-en);">
+                  <span>6.27</span><span>7.07</span><span>7.17</span><span>7.27</span>
+                </div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dc-head"><h4>TOP 账号表现</h4><span style="font-size:8px;color:var(--accent);cursor:default;">查看全部 →</span></div>
+              <div class="dc-body">
+                <div class="dash-rank">
+                  <div class="dr-item"><span class="dr-pos" style="color:var(--gold);">01</span><span class="dr-name">捷途技术派</span><span class="dr-tag high">垂类</span><span class="dr-val">94.2W</span></div>
+                  <div class="dr-item"><span class="dr-pos" style="color:var(--gold);">02</span><span class="dr-name">全球车闻</span><span class="dr-tag mid">国际</span><span class="dr-val">82.5W</span></div>
+                  <div class="dr-item"><span class="dr-pos" style="color:var(--gold);">03</span><span class="dr-name">横评实验室</span><span class="dr-tag base">三方</span><span class="dr-val">68.1W</span></div>
+                  <div class="dr-item"><span class="dr-pos">04</span><span class="dr-name">捷途旅行家</span><span class="dr-tag high">垂类</span><span class="dr-val">55.8W</span></div>
+                  <div class="dr-item"><span class="dr-pos">05</span><span class="dr-name">买车三分钟</span><span class="dr-tag base">三方</span><span class="dr-val">47.3W</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-card" style="background:#1A1A2E;border-color:#1A1A2E;">
+              <div class="dc-head" style="border-color:rgba(255,255,255,0.08);"><h4 style="color:var(--gold);font-size:10px;"><span style="margin-right:3px;">✦</span>AI 洞察</h4></div>
+              <div class="dc-body">
+                <div class="dash-ai-item" style="color:rgba(255,255,255,0.65);">
+                  <span class="dai-dot" style="background:var(--crisis);"></span>
+                  <span>三方 #17 连续 3 日互动低于基线，建议切换选题方向</span>
+                </div>
+                <div class="dash-ai-item" style="color:rgba(255,255,255,0.65);">
+                  <span class="dai-dot" style="background:var(--gold);"></span>
+                  <span>「越野场景」近 7 日搜索量 ↑ 42%，建议垂类号跟进</span>
+                </div>
+                <div class="dash-ai-item" style="color:rgba(255,255,255,0.65);">
+                  <span class="dai-dot" style="background:var(--trust-high);"></span>
+                  <span>捷途技术派 粉丝突破 5W，晋升 S 级</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ KPI 数学推演 — Part 1 收尾 (BRIEF ⑤) ════ -->
+  <section class="slide" data-chapter="KPI 推演">
+    <div class="slide-head">
+      <div class="eyebrow">P 11 · 1.2 亿曝光的数学推演</div>
+      <h1 class="h-large">不是拍脑袋，是<span class="accent-blue">按层级拆、按标准追、按数据调</span></h1>
+    </div>
+    <div class="slide-body" style="justify-content:center; gap:2vh;">
+      <div class="kpi-breakdown">
+        <div class="kpi-tier">
+          <div class="kt-count">5 ACCOUNTS</div>
+          <div class="kt-label">2 万+ 粉丝层级</div>
+          <div class="kt-num">3,500万+</div>
+          <div class="kt-sub">层级累计曝光</div>
+        </div>
+        <div class="kpi-tier">
+          <div class="kt-count">10 ACCOUNTS</div>
+          <div class="kt-label">1-2 万粉丝层级</div>
+          <div class="kt-num">4,000万+</div>
+          <div class="kt-sub">层级累计曝光</div>
+        </div>
+        <div class="kpi-tier">
+          <div class="kt-count">15 ACCOUNTS</div>
+          <div class="kt-label">5k-1 万粉丝层级</div>
+          <div class="kt-num">2,500万+</div>
+          <div class="kt-sub">层级累计曝光</div>
+        </div>
+        <div class="kpi-tier">
+          <div class="kt-count">10 ACCOUNTS</div>
+          <div class="kt-label">5k 以下铺量号</div>
+          <div class="kt-num">2,000万+</div>
+          <div class="kt-sub">层级累计曝光</div>
+        </div>
+      </div>
+      <div class="boom-criteria">
+        <div class="boom-item">
+          <div class="boom-metric">≥ 150%</div>
+          <div class="boom-label">3 秒留存 ≥ 账号均值</div>
+        </div>
+        <div class="boom-item">
+          <div class="boom-metric">≥ 130%</div>
+          <div class="boom-label">完播率 ≥ 账号均值</div>
+        </div>
+        <div class="boom-item">
+          <div class="boom-metric">≥ 150%</div>
+          <div class="boom-label">互动率 ≥ 账号均值</div>
+        </div>
+      </div>
+      <div class="verify-grid">
+        <div class="verify-card">
+          <div class="vc-tag">VERIFY 01</div>
+          <div class="vc-title">账号验收</div>
+          <div class="vc-list">· 粉丝层级达标率 ≥ <strong>80%</strong><br>· 2 万+号 ≥ <strong>5 个</strong><br>· 1-2 万号 ≥ <strong>10 个</strong><br>· 5k+ 号 ≥ <strong>15 个</strong></div>
+        </div>
+        <div class="verify-card">
+          <div class="vc-tag">VERIFY 02</div>
+          <div class="vc-title">内容验收</div>
+          <div class="vc-list">· 全年产量 ≥ <strong>7,300 条</strong><br>· 每账号 <strong>2 天 1 更</strong><br>· 品牌一致性合格率 ≥ <strong>95%</strong><br>· 爆款率（≥均值150%）≥ <strong>8%</strong></div>
+        </div>
+        <div class="verify-card dark">
+          <div class="vc-tag">VERIFY 03</div>
+          <div class="vc-title">数据验收</div>
+          <div class="vc-list">· 全网曝光 ≥ <strong>1.2 亿</strong><br>· Musemine 看板<strong>实时可查</strong><br>· 月度复盘报告 <strong>12 期</strong><br>· 归因分析精确到<strong>单条内容</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">每一个数字都可拆解、可追踪、可验证——自然流量 + 智能投流双轮驱动，稳健达成。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 投放策略 ════ -->
+  <section class="slide" data-chapter="投放策略">
+    <div class="slide-head">
+      <div class="eyebrow">P 11b · 投放策略 × 阶段目标</div>
+      <h1 class="h-large">自然流量打基础，<span class="accent-blue">赛马投流放大器</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="launch-grid">
+        <div class="launch-card">
+          <div class="launch-card-tag">Strategy 01</div>
+          <div class="launch-card-title">赛马投流机制<br>只放大已验证的内容</div>
+          <div class="launch-card-body">每条内容发布后观察 <strong>2h 自然数据</strong>（完播率 / 互动率 / 转发率）。超过账号均值 <strong>150%</strong> 的内容进入投流池，梯度追加：第一轮 200 元测试 → 数据达标追加至 500-2000 元。<br><strong>不盲投，只放大爆款。</strong></div>
+        </div>
+        <div class="launch-card">
+          <div class="launch-card-tag">Strategy 02</div>
+          <div class="launch-card-title">冷启动加速<br>新号 0→1 的前 30 天</div>
+          <div class="launch-card-body">新号首月：日更 + DOU+ 基础投放（单条 50-100 元）打标签。重点跑通 <strong>3 种内容模型</strong>，快速筛出该号的爆款基因。同时利用 <strong>S 级代理绿色通道</strong> 申请流量扶持与新号保护期。</div>
+        </div>
+        <div class="launch-card">
+          <div class="launch-card-tag">Strategy 03</div>
+          <div class="launch-card-title">预算分配原则<br>自然 70% + 投流 30%</div>
+          <div class="launch-card-body">以内容质量驱动自然流量为主，投流为辅助放大器。投流预算按 <strong>账号层级</strong> 分配：主号（小捷创想社）占 30%、垂类号占 25%、国际号占 20%、三方号占 25%。按月复盘动态调整。</div>
+        </div>
+        <div class="launch-card">
+          <div class="launch-card-tag">Milestone</div>
+          <div class="launch-card-title">季度阶段目标</div>
+          <div class="launch-card-body">
+            <strong>Q1</strong>　建号 + 冷启动 · 41 号全部上线，跑通内容模型<br>
+            <strong>Q2</strong>　规模爬坡 · 曝光达 2,500 万 · 5k+ 粉号≥10 个<br>
+            <strong>Q3</strong>　爆款突破 · 曝光累计 7,000 万 · 1 万+ 粉号≥8 个<br>
+            <strong>Q4</strong>　冲刺收官 · 曝光达 1.2 亿 · 全年 KPI 闭环验收
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PART 2 Section Divider ════ -->
+  <section class="slide center dark" data-chapter="Part 2 · 为什么是 ICC">
+    <div class="slide-body section-divider">
+      <div class="section-num" style="font-size:clamp(16px,1.6vw,22px); letter-spacing:0.3em; color:#D4A843;">PART TWO</div>
+      <div class="section-label">为什么是 ICC</div>
+      <div class="section-desc">传统 agency 的客户理解 × AI 产品公司的技术能力<br>ICC Group + Musemine = 双引擎服务体系</div>
+    </div>
+  </section>
+
+  <!-- ════ P12 ICC 是谁 ════ -->
+  <section class="slide dark" data-chapter="ICC 是谁">
+    <div class="slide-head">
+      <div class="eyebrow">P 12 · ICC Group 速览</div>
+      <h1 class="h-large">一家同时拥有<span class="accent-blue">客户理解</span>和 <span style="color:#A78BFA">AI 产线</span>的公司</h1>
+    </div>
+    <div class="slide-body">
+      <div class="company-layout">
+        <!-- ICC 传统能力 -->
+        <div class="company-card icc">
+          <div class="cc-badge">EXECUTION ENGINE</div>
+          <div class="cc-name">ICC · 红跑跑</div>
+          <div class="cc-sub">从"流量"到"资产" · 重构汽车营销底色</div>
+          <div class="cc-evo">
+            <div class="cc-evo-item"><span class="cc-evo-year">2022-2023</span><span class="cc-evo-era">流量崛起时代</span><span class="cc-evo-detail">达人孵化 · 官号精细化运营</span></div>
+            <div class="cc-evo-item"><span class="cc-evo-year">2023-2024</span><span class="cc-evo-era">达人投放时代</span><span class="cc-evo-detail">平台头部服务商</span></div>
+            <div class="cc-evo-item"><span class="cc-evo-year">2024-2025</span><span class="cc-evo-era">去中心化传播时代</span><span class="cc-evo-detail">矩阵精细化运营</span></div>
+            <div class="cc-evo-item"><span class="cc-evo-year">2025-2026</span><span class="cc-evo-era">AI 赋能流量经营时代</span><span class="cc-evo-detail">品牌营销资产运营</span></div>
+          </div>
+          <div class="cc-list">
+            <strong>KOL / KOC / KOS / KOE</strong> 全链路代运营<br>
+            品牌 Campaign + Always-On 双轨交付<br>
+            从策略到执行到数据复盘一体化
+          </div>
+          <div class="cc-team-banner">
+            <div class="cc-team-label">CORE TEAM DNA</div>
+            <div class="cc-team-tags">
+              <span class="cc-bg-tag">连续创业者</span>
+              <span class="cc-bg-tag">媒体平台</span>
+              <span class="cc-bg-tag">汽车品牌甲方</span>
+              <span class="cc-bg-tag">代理公司</span>
+              <span class="cc-bg-tag">MCN 内容机构</span>
+            </div>
+            <div class="cc-team-desc">五种基因交叉，既懂甲方要什么，也知道内容怎么跑起来</div>
+          </div>
+          <div class="cc-clients">
+            <strong>服务品牌</strong>　奥迪 · 路特斯 · 智己 · 荣威 · MG · 凯迪拉克 · 大众 · 福特 · 蔚来 · 红旗 · 捷途</div>
+        </div>
+        <!-- Musemine AI 能力 -->
+        <div class="company-card mm">
+          <div class="cc-badge">AI PRODUCT ENGINE</div>
+          <div class="cc-name">Musemine</div>
+          <div class="cc-sub">自研 AI 营销生产力工具</div>
+          <div class="cc-stats">
+            <div><div class="cc-stat-num">MM 1.1</div><div class="cc-stat-label">当前版本</div></div>
+            <div><div class="cc-stat-num">Multi</div><div class="cc-stat-label">Agent 框架</div></div>
+            <div><div class="cc-stat-num">3 层</div><div class="cc-stat-label">知识注入</div></div>
+          </div>
+          <div class="cc-list">
+            <strong>四件套</strong>　数字人 / AI 视频 / AI 美图 / 自动化<br>
+            <strong>三层注入</strong>　品牌知识 / 角色人设 / 项目上下文<br>
+            闭源 + 开源大模型混合架构，不依赖单一供应商
+          </div>
+          <div class="cc-product-preview">
+            <div class="cc-product-label">PRODUCT PREVIEW</div>
+            <img src="musemine 登录页.jpeg" alt="Musemine 产品登录页">
+          </div>
+          <div class="cc-clients">
+            <strong>已验证</strong>　Lotus 6400万+曝光 · CPV 0.02 · 智己 300+条/月 · 爆款率 15%</div>
+        </div>
+      </div>
+      <div class="company-bridge">
+        别人是 agency 外包 AI，或者 AI 公司不懂客户。<strong>我们两个都是自己的。</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ AI 能力全景 (BRIEF ⑥) ════ -->
+  <section class="slide dark" data-chapter="AI 能力全景">
+    <div class="slide-head">
+      <div class="eyebrow">P 12b · AI 能力全景 · BRIEF ⑥</div>
+      <h1 class="h-large">不止 AIGC 视频，<span class="accent-blue">六大 AI 能力</span>全栈就位</h1>
+    </div>
+    <div class="slide-body">
+      <div class="ai-cap-grid">
+        <div class="ai-cap-card cap-purple">
+          <div class="ai-cap-tag">Capability 01</div>
+          <div class="ai-cap-title">AI 数字人</div>
+          <div class="ai-cap-body">支持<strong>视频生成型</strong>（全 AI 驱动形象+动作+口播）与<strong>照片+声音克隆型</strong>（真人形象授权后克隆）两种路线。已为莲花、智己等品牌制作数字人内容，可定制捷途专属数字人 IP。</div>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-tag">Capability 02</div>
+          <div class="ai-cap-title">AI 直播</div>
+          <div class="ai-cap-body">数字人主播 7×24 直播间 + 空镜人声直播（产品展示+AI 解说）。适用于新车发布预热、车展实时解读、日常养号等场景。<strong>已具备落地能力</strong>，可按需开通。</div>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-tag">Capability 03</div>
+          <div class="ai-cap-title">AI 美图</div>
+          <div class="ai-cap-body"><strong>质感美图</strong>：车型+场景 AI 合成，媲美实拍画质。<strong>创意美图</strong>：跨次元风格、艺术化视觉、节日主题海报。已交付 Lotus、智己等品牌的 AI 美图内容，小红书高互动验证。</div>
+        </div>
+        <div class="ai-cap-card cap-purple">
+          <div class="ai-cap-tag">Capability 04</div>
+          <div class="ai-cap-title">AI 自动化流程</div>
+          <div class="ai-cap-body">Musemine 9 步全链路：<strong>热点洞察 → 选题生成 → 脚本撰写 → 素材生成 → 视频剪辑 → 质检审核 → 智能投放 → 发布排期 → 数据复盘</strong>。从发现热点到成片发布最快 <strong>2 小时</strong>。</div>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-tag">Capability 05</div>
+          <div class="ai-cap-title">AI 赋能传播</div>
+          <div class="ai-cap-body"><strong>舆情监测</strong>：实时追踪品牌/竞品舆情，负面预警前置。<strong>爆款预测</strong>：基于历史数据的内容表现预判。<strong>用户洞察</strong>：评论区语义分析，挖掘真实购车关注点，反哺选题方向。</div>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-tag">Capability 06</div>
+          <div class="ai-cap-title">AIGC 视频 + TVC</div>
+          <div class="ai-cap-body">60-90s AIGC 短片（日常更新级）+ TVC 级 AI 艺术大片（品牌 Campaign 级）。支持<strong>多模型管线</strong>：可灵/Sora/Runway + 自研风格一致性引擎，确保品牌调性不跑偏。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P13 三年 AI 进化路 ════ -->
+  <section class="slide dark" data-chapter="三年进化">
+    <div class="slide-head">
+      <div class="eyebrow">P 13 · 三年 AI 进化路</div>
+      <h1 class="h-large">不是突然会了，是<span class="accent-blue">一年一个台阶走到今天</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="evo-grid">
+        <!-- 2023 -->
+        <div class="evo-card">
+          <div class="evo-year-label">2023</div>
+          <div class="evo-phase">OBSERVE · 关注</div>
+          <div class="evo-title">看到趋势<br>率先布局数据基建</div>
+          <div class="evo-desc">ChatGPT 元年，多数 agency 在观望。ICC 开始投入 AI 研究，搭建初代系统。</div>
+          <div class="evo-tags">
+            <span class="evo-tag">数据收集系统</span>
+            <span class="evo-tag">热点监测系统</span>
+          </div>
+        </div>
+        <!-- 2024 -->
+        <div class="evo-card">
+          <div class="evo-year-label">2024</div>
+          <div class="evo-phase">EXPERIMENT · KOS 全链路实战</div>
+          <div class="evo-title">AI 赋能 KOS<br>打通"人·车·场"转化闭环</div>
+          <div class="evo-desc">AI 美图 + AIGC 素材规模化进入 KOS 代运营，四个头部品牌跑通从线索到交车的全链路。</div>
+          <div class="evo-proof">
+            <div class="evo-proof-item"><span class="evo-proof-num">大众</span> 小红书官号运营 · 汽车行业涨粉 TOP 1</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">奥迪</span> 线索 10,000+ · 大定 83 台</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">智己</span> 88 号矩阵 · 4,945 条线索</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">极星</span> 10 台交车 · 10% 销量占比</div>
+          </div>
+          <div class="evo-tags">
+            <span class="evo-tag">AI 美图</span>
+            <span class="evo-tag">KOS 全链路</span>
+            <span class="evo-tag">线索转化</span>
+          </div>
+        </div>
+        <!-- 2025 -->
+        <div class="evo-card">
+          <div class="evo-year-label">2025</div>
+          <div class="evo-phase">VALIDATE · 验证</div>
+          <div class="evo-title">从图到视频<br>规模化实战验证</div>
+          <div class="evo-desc">Lotus 视频号搜索霸屏 + 智己小红书 KOS 矩阵——跨平台验证 AI 赋能 KOX 的效率、质量、成本全面碾压。</div>
+          <div class="evo-proof">
+            <div class="evo-proof-item"><span class="evo-proof-num">6400万+</span> Lotus · 长尾曝光 · CPV 0.02</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">霸屏</span> Lotus · 视频号搜索拦截第一</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">300+条/月</span> 智己 · 单号≥10条 · 爆款率 15%</div>
+            <div class="evo-proof-item"><span class="evo-proof-num">25w+/条</span> 智己 · 单视频均值破万 · 完播 60%</div>
+          </div>
+          <div class="evo-tags">
+            <span class="evo-tag">搜索霸屏</span>
+            <span class="evo-tag">高频量产</span>
+            <span class="evo-tag">爆款率 15%</span>
+            <span class="evo-tag">CPV 0.02</span>
+          </div>
+        </div>
+        <!-- 2026 -->
+        <div class="evo-card">
+          <div class="evo-year-label">2026</div>
+          <div class="evo-phase">PRODUCT · 产品化</div>
+          <div class="evo-title">Agent 产品上线<br>AIGC 工业化产出</div>
+          <div class="evo-desc">三年积累沉淀为 Musemine 产品。多 Agent 协同 + 三层知识注入，从手工作坊到工业化产线。且仍在持续研发迭代。</div>
+          <div class="evo-tags">
+            <span class="evo-tag">Musemine</span>
+            <span class="evo-tag">数字人</span>
+            <span class="evo-tag">AI 视频</span>
+            <span class="evo-tag">AI 美图</span>
+            <span class="evo-tag">自动化</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <div class="foot-bar">
+        <div class="foot-quote">* ICC 曾服务捷途内容合伙人计划，CPM 低至 12.9 元——我们不是第一次了解捷途。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ Gallery: 作品画廊 ════ -->
+  <section class="slide dark" data-chapter="作品画廊">
+    <div class="slide-head">
+      <div class="eyebrow">SHOWCASE · 部分交付作品</div>
+      <h1 class="h-large">KOS · KOC · KOE · 品牌官号 · <span class="accent-blue">AIGC 图片 & 视频</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="gallery-layout">
+        <!-- Left: AIGC 视频 (landscape) -->
+        <div class="gallery-videos">
+          <div class="gv-label">AIGC VIDEO</div>
+          <div class="gv-card" onclick="const v=this.querySelector('video');const o=this.querySelector('.gc-play');if(v){if(v.paused){v.play();o.style.display='none'}else{v.pause();o.style.display='flex'}}">
+            <video preload="metadata" src="gallery/莲花传承 aigc视频.mp4" muted></video>
+            <div class="gc-play"><svg width="32" height="32" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+            <div class="gv-tag">AIGC · LOTUS 传承</div>
+          </div>
+          <div class="gv-card" onclick="const v=this.querySelector('video');const o=this.querySelector('.gc-play');if(v){if(v.paused){v.play();o.style.display='none'}else{v.pause();o.style.display='flex'}}">
+            <video preload="metadata" src="gallery/03-抖音-创意视频.mp4" muted></video>
+            <div class="gc-play"><svg width="32" height="32" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+            <div class="gv-tag">创意视频 · 抖音</div>
+          </div>
+          <div class="gv-card" onclick="const v=this.querySelector('video');const o=this.querySelector('.gc-play');if(v){if(v.paused){v.play();o.style.display='none'}else{v.pause();o.style.display='flex'}}">
+            <video preload="metadata" src="gallery/01-全平台-卡点混剪.mp4" muted></video>
+            <div class="gc-play"><svg width="32" height="32" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+            <div class="gv-tag">卡点混剪 · 全平台</div>
+          </div>
+        </div>
+        <!-- Center: 数字人 portrait video -->
+        <div class="gallery-portrait">
+          <div class="gp-card" onclick="const v=this.querySelector('video');const o=this.querySelector('.gc-play');if(v){if(v.paused){v.play();o.style.display='none'}else{v.pause();o.style.display='flex'}}">
+            <video preload="metadata" src="数字人demo.mp4" muted></video>
+            <div class="gc-play"><svg width="32" height="32" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+            <div class="gv-tag">AI 数字人 · Demo</div>
+          </div>
+        </div>
+        <!-- Right: 小红书图文 (portrait grid) -->
+        <div class="gallery-images">
+          <div class="gi-label">KOS · KOC · KOE · 品牌官号</div>
+          <div class="gi-grid">
+            <!-- Row 1: 1 landscape + 2 portrait -->
+            <div class="gi-row">
+              <div class="gi-card" style="flex:1.757 1 0%"><img src="gallery/03-小红书-品牌官号.jpg" alt="品牌官号"><div class="gi-tag brand">官号</div></div>
+              <div class="gi-card" style="flex:0.753 1 0%"><img src="gallery/04-小红书-KOC.jpg" alt="KOC"><div class="gi-tag koc">KOC</div></div>
+              <div class="gi-card" style="flex:0.754 1 0%"><img src="gallery/02-小红书-KOC.jpg" alt="KOC"><div class="gi-tag koc">KOC</div></div>
+            </div>
+            <!-- Row 2: 2 landscape + 1 portrait -->
+            <div class="gi-row">
+              <div class="gi-card" style="flex:1.328 1 0%"><img src="gallery/16-小红书-KOC.jpg" alt="KOC"><div class="gi-tag koc">KOC</div></div>
+              <div class="gi-card" style="flex:0.753 1 0%"><img src="gallery/07-小红书-KOE.jpg" alt="KOE"><div class="gi-tag koe">KOE</div></div>
+              <div class="gi-card" style="flex:1.775 1 0%"><img src="gallery/15-小红书-KOE.jpg" alt="KOE"><div class="gi-tag koe">KOE</div></div>
+            </div>
+            <!-- Row 3: 5 portrait -->
+            <div class="gi-row">
+              <div class="gi-card" style="flex:0.753 1 0%"><img src="gallery/01-小红书-KOS.jpg" alt="KOS"><div class="gi-tag kos">KOS</div></div>
+              <div class="gi-card" style="flex:0.671 1 0%"><img src="gallery/05-小红书-KOC.jpg" alt="KOC"><div class="gi-tag koc">KOC</div></div>
+              <div class="gi-card" style="flex:0.753 1 0%"><img src="gallery/10-小红书-KOS.jpg" alt="KOS"><div class="gi-tag kos">KOS</div></div>
+              <div class="gi-card" style="flex:0.750 1 0%"><img src="gallery/12-小红书-品牌官号.jpg" alt="品牌官号"><div class="gi-tag brand">官号</div></div>
+              <div class="gi-card" style="flex:0.753 1 0%"><img src="gallery/20-小红书-KOE.jpg" alt="KOE"><div class="gi-tag koe">KOE</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ Team (BRIEF ⑧) ════ -->
+  <section class="slide dark" data-chapter="团队配置">
+    <div class="slide-head">
+      <div class="eyebrow">P 14 · 项目专项团队</div>
+      <h1 class="h-large">三层架构 · <span class="accent-blue">15 人专岗敏捷作战</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="team-pyramid">
+        <!-- Tier 1: 决策层 -->
+        <div class="team-tier t1">
+          <div class="team-tier-label">LEAD</div>
+          <div class="team-tier-cards">
+            <div class="tm2">
+              <div class="tm2-role">项目总监</div>
+              <div class="tm2-name">葛中文</div>
+              <div class="tm2-exp">15+ 年汽车 Social 全案管理</div>
+              <div class="tm2-brands">阿斯顿马丁 / 宝马 / 路特斯 / 奔驰 / 凯迪拉克</div>
+            </div>
+            <div class="tm2">
+              <div class="tm2-role">策略总监</div>
+              <div class="tm2-name">张偞娜</div>
+              <div class="tm2-exp">15+ 年汽车品牌策略</div>
+              <div class="tm2-brands">上汽大众 / 奥迪 / 荣威 / 名爵 / 莲花跑车</div>
+            </div>
+            <div class="tm2">
+              <div class="tm2-role">客户总监</div>
+              <div class="tm2-name">胡婧</div>
+              <div class="tm2-exp">15+ 年客户服务</div>
+              <div class="tm2-brands">威马 / 荣威 / 奇瑞探索06 / 星途 / 星纪元</div>
+            </div>
+          </div>
+        </div>
+        <!-- Tier 2: 内容核心 -->
+        <div class="team-tier t2">
+          <div class="team-tier-label">CORE</div>
+          <div class="team-tier-cards">
+            <div class="tm2">
+              <div class="tm2-role">资深汽车创意<span class="tm2-count-tag">×2</span></div>
+              <div class="tm2-name">江海 · 徐方孝</div>
+              <div class="tm2-exp">汽车内容选题 + 创意脚本</div>
+              <div class="tm2-brands">字节 / 大众 / 奥迪 / 凯迪拉克 / 红旗 / 智己</div>
+            </div>
+            <div class="tm2">
+              <div class="tm2-role">AIGC 编导<span class="tm2-count-tag">×3</span></div>
+              <div class="tm2-name">何胜辉 · 李国惠 · 朱天然</div>
+              <div class="tm2-exp">AI 视频 + 数字人内容编导</div>
+              <div class="tm2-brands">蔚来 / 莲花 / 比亚迪 / 智己 / 沃尔沃</div>
+            </div>
+          </div>
+        </div>
+        <!-- Tier 3: 产能后台 -->
+        <div class="team-tier t3">
+          <div class="team-tier-label">ENGINE</div>
+          <div class="team-tier-cards">
+            <div class="tm2">
+              <div class="tm2-role">AIGC 制作<span class="tm2-count-tag">×3</span></div>
+              <div class="tm2-name">张子岳 · 吴一帆 · 魏海洋</div>
+              <div class="tm2-brands">途虎 / 奥迪 / 福特 / 智己 / 莲花</div>
+            </div>
+            <div class="tm2">
+              <div class="tm2-role">AIGC 算法优化<span class="tm2-count-tag">×2</span></div>
+              <div class="tm2-name">叶嘉欣 · 柳佳颖</div>
+              <div class="tm2-brands">Musemine 开发成员 · 福特 / 智己 / 莲花</div>
+            </div>
+            <div class="tm2">
+              <div class="tm2-role">矩阵数据分析<span class="tm2-count-tag">×2</span></div>
+              <div class="tm2-name">赵玉恒 · 邓敏</div>
+              <div class="tm2-brands">凯迪拉克 / 智己 / 大众 / 别克</div>
+            </div>
+          </div>
+        </div>
+        <!-- 合计 -->
+        <div class="team-summary">
+          <div class="team-summary-num">15</div>
+          <div class="team-summary-desc">人满编建制 · 决策层对齐甲方节奏 → 内容核心把控质量 → 产能引擎保障日更</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 增值资源 (BRIEF ⑨) ════ -->
+  <section class="slide dark" data-chapter="增值资源">
+    <div class="slide-head">
+      <div class="eyebrow">P 15 · 增值资源与协同支持</div>
+      <h1 class="h-large">除了基础服务，我们还能<span class="accent-blue">带资源上桌</span></h1>
+    </div>
+    <div class="slide-body">
+      <div class="value-grid">
+        <!-- Row 1: 3 主力增值 -->
+        <div class="value-card vc-purple">
+          <div class="value-tag">VALUE 01</div>
+          <div class="value-title">AI 算力特权<br>大模型与算力无上限</div>
+          <div class="value-desc">免费提供 Musemine 大模型 API Token 与生图服务器算力，确保 AIGC 高频产能不受限。同类供应商需自行采购算力，我们<strong style="color:#A78BFA">零成本内供</strong>。</div>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">VALUE 02</div>
+          <div class="value-title">平台绿色通道<br>S 级代理流量直通车</div>
+          <div class="value-desc">巨量星图 / 视频号互选 S 级代理资质，提供抗风控申诉、内部流量扶持政策对接及<strong style="color:#D4A843">新号冷启动加速</strong>。</div>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">VALUE 03</div>
+          <div class="value-title">跨品牌数据洞察<br>10+ 汽车品牌沉淀</div>
+          <div class="value-desc">ICC 同时服务大众、奥迪、智己、路特斯等品牌，提供脱敏行业内容基准线 + 竞品矩阵动态追踪，帮捷途<strong style="color:#D4A843">看清赛道全局</strong>。</div>
+        </div>
+        <!-- Row 2: 2 额外增值 + 资源池 -->
+        <div class="value-card">
+          <div class="value-tag">VALUE 04</div>
+          <div class="value-title">季度策略迭代<br>不是做完就走</div>
+          <div class="value-desc">每季度交付《矩阵运营策略报告》：数据复盘、内容方向调优、平台规则变动应对——把"执行"升级为<strong style="color:#D4A843">持续进化</strong>。</div>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">VALUE 05</div>
+          <div class="value-title">内训沙龙<br>汽车 AI 营销前沿</div>
+          <div class="value-desc">附赠「汽车 AI 营销前沿沙龙」企业内训，助力捷途内容团队共同升维，<strong style="color:#D4A843">共建长效能力</strong>而非单方面依赖。</div>
+        </div>
+        <div class="resource-pool">
+          <div class="rp-label">RESOURCE NETWORK</div>
+          <div class="rp-list">
+            <div class="rp-item"><span class="rp-dot"></span>头部达人 BD 网络 · 千万级 KOL 资源</div>
+            <div class="rp-item"><span class="rp-dot"></span>头部媒体公关资源 · 汽车垂类优先</div>
+            <div class="rp-item"><span class="rp-dot"></span>平台官方运营对接 · 活动资源位</div>
+            <div class="rp-item"><span class="rp-dot"></span>大 V / 明星议价通道 · 集团级价格</div>
+            <div class="rp-item"><span class="rp-dot"></span>内容法务合规护航 · 版权风险前置</div>
+            <div class="rp-item"><span class="rp-dot"></span>舆情监控 + 危机快反 · 24h 响应</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ Demo Reel ════ -->
+  <section class="slide dark" data-chapter="Demo Reel">
+    <div class="slide-head">
+      <div class="eyebrow">Demo Reel · 文理双修</div>
+      <h1 class="h-large">AI 时代，内容即营销——做好内容，必须<span class="accent-gold">文</span><span class="accent-purple">理</span>双修</h1>
+    </div>
+    <div class="slide-body">
+      <div class="demo-duo">
+        <!-- Left: Musemine Tech = 理 -->
+        <div class="demo-cell">
+          <div class="demo-label tech">理 · TECHNOLOGY</div>
+          <div class="demo-screen" onclick="playDemoFullscreen(this)">
+            <video src="musemine 录屏.mp4" preload="metadata"></video>
+            <div class="demo-play">
+              <div class="demo-play-btn tech">
+                <svg width="28" height="28" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+              </div>
+              <div class="demo-play-hint">CLICK TO PLAY</div>
+            </div>
+          </div>
+          <div class="demo-title">Musemine 内容生产引擎</div>
+          <div class="demo-sub" style="font-size:clamp(15px,1.4vw,20px); color:#A78BFA; font-weight:600;">算法决定效率的下限</div>
+        </div>
+        <!-- Right: 话山海 Art = 文 -->
+        <div class="demo-cell">
+          <div class="demo-label art">文 · ART</div>
+          <div class="demo-screen" onclick="playDemoFullscreen(this)">
+            <video src="话山海.mp4" preload="metadata"></video>
+            <div class="demo-play">
+              <div class="demo-play-btn art">
+                <svg width="28" height="28" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+              </div>
+              <div class="demo-play-hint">CLICK TO PLAY</div>
+            </div>
+          </div>
+          <div class="demo-title">「话山海」AI 艺术短片</div>
+          <div class="demo-sub" style="font-size:clamp(15px,1.4vw,20px); color:#D4A843; font-weight:600;">审美决定内容的上限</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P14 Closing ════ -->
+  <section class="slide center dark" data-chapter="收尾">
+    <div class="slide-body closing-stack">
+      <div class="closing-timeline">
+        <span><span class="ct-year">2023</span> 看到趋势</span>
+        <span class="ct-line"></span>
+        <span class="ct-dot"></span>
+        <span class="ct-line"></span>
+        <span><span class="ct-year">2024</span> 构建引擎</span>
+        <span class="ct-line"></span>
+        <span class="ct-dot"></span>
+        <span class="ct-line"></span>
+        <span><span class="ct-year">2025</span> 实战验证</span>
+        <span class="ct-line"></span>
+        <span class="ct-dot"></span>
+        <span class="ct-line"></span>
+        <span><span class="ct-year">2026</span> <strong style="color:#A78BFA;">为这一刻准备</strong></span>
+      </div>
+      <div class="closing-quote">
+        别人给你 40 个会发内容的 AI 账号。<br>
+        我们给你 40 个<span class="accent-blue">值得被相信</span>的声音，<br>
+        和一个已经<span class="accent-gold">准备了三年</span>的团队。
+      </div>
+      <div class="closing-sub">
+        2023 年 ChatGPT 出来的时候，大多数 agency 在观望。<br>
+        我们已经在下注——因为我们知道，AI 会重写内容营销的成本结构，<br>
+        但永远不会重写信任的底层逻辑。
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ P15 Thank You ════ -->
+  <section class="slide center dark" data-chapter="Thank You">
+    <div class="slide-body" style="align-items:center;justify-content:center;text-align:center;">
+      <div class="ty-mark">Thank You</div>
+      <div class="ty-cn">期待与捷途共建智能矩阵新范式</div>
+      <div class="ty-meta">ICC Group · 2026</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  /* ── Demo Reel: click-to-fullscreen with native controls ── */
+  function playDemoFullscreen(screenEl) {
+    const video = screenEl.querySelector('video');
+    const overlay = screenEl.querySelector('.demo-play');
+    video.controls = true;
+    overlay.style.opacity = '0';
+
+    const goFullscreen = video.requestFullscreen
+      ? video.requestFullscreen.bind(video)
+      : video.webkitRequestFullscreen
+        ? video.webkitRequestFullscreen.bind(video)
+        : null;
+
+    if (goFullscreen) {
+      goFullscreen().then(() => video.play()).catch(() => video.play());
+    } else {
+      // iOS Safari: use webkitEnterFullscreen on the video element
+      if (video.webkitEnterFullscreen) {
+        video.play();
+        video.webkitEnterFullscreen();
+      } else {
+        video.play();
+      }
+    }
+
+    function onExitFullscreen() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        video.pause();
+        video.controls = false;
+        overlay.style.opacity = '';
+        document.removeEventListener('fullscreenchange', onExitFullscreen);
+        document.removeEventListener('webkitfullscreenchange', onExitFullscreen);
+      }
+    }
+    document.addEventListener('fullscreenchange', onExitFullscreen);
+    document.addEventListener('webkitfullscreenchange', onExitFullscreen);
+  }
+</script>
+
+<script>
+  const deck = document.getElementById('deck');
+  const slides = deck.querySelectorAll('.slide');
+  const totalEl = document.getElementById('totalSlides');
+  const currentEl = document.getElementById('currentSlide');
+  const chapterEl = document.getElementById('chapterLabel');
+  const menuToggle = document.getElementById('menuToggle');
+  const slideMenu = document.getElementById('slideMenu');
+
+  totalEl.textContent = String(slides.length).padStart(2, '0');
+
+  // Build menu
+  slides.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<span class="sm-num">${String(i + 1).padStart(2, '0')}</span><span class="sm-title">${s.dataset.chapter || ''}</span>`;
+    btn.onclick = () => { s.scrollIntoView({ behavior: 'smooth' }); slideMenu.classList.remove('show'); };
+    slideMenu.appendChild(btn);
+  });
+
+  menuToggle.onclick = () => slideMenu.classList.toggle('show');
+  document.addEventListener('click', e => {
+    if (!slideMenu.contains(e.target) && e.target !== menuToggle) slideMenu.classList.remove('show');
+  });
+
+  // Observe
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = [...slides].indexOf(e.target);
+        currentEl.textContent = String(idx + 1).padStart(2, '0');
+        chapterEl.textContent = e.target.dataset.chapter || '';
+        document.body.classList.toggle('nav-dark', e.target.classList.contains('dark'));
+      }
+    });
+  }, { root: deck, threshold: 0.5 });
+  slides.forEach(s => obs.observe(s));
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      const idx = Math.min(getCurrentIndex() + 1, slides.length - 1);
+      slides[idx].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      const idx = Math.max(getCurrentIndex() - 1, 0);
+      slides[idx].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  function getCurrentIndex() {
+    return parseInt(currentEl.textContent) - 1;
+  }
+</script>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Use .deck as scroller (it has scroll-snap)
+  const scroller = document.getElementById('deck');
+
+  // ── Slide-level entrance: eyebrow + h1 fade up ──
+  // Skip cover (.p00), section dividers (.center with section-divider), and closing/thankyou
+  document.querySelectorAll('.slide:not(.p00):not([data-chapter="Thank You"])').forEach((slide, i) => {
+    if (slide.querySelector('.section-divider')) return; // handled separately
+    const eyebrow = slide.querySelector('.eyebrow');
+    const h1 = slide.querySelector('h1');
+    const body = slide.querySelector('.slide-body');
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: slide,
+        scroller: scroller,
+        start: 'top 60%',
+        toggleActions: 'play none none reset'
+      }
+    });
+
+    if (eyebrow) tl.from(eyebrow, { opacity: 0, y: 20, duration: 0.5, ease: 'power2.out' });
+    if (h1) tl.from(h1, { opacity: 0, y: 30, duration: 0.6, ease: 'power2.out' }, '-=0.3');
+    if (body) tl.from(body, { opacity: 0, y: 20, duration: 0.5, ease: 'power2.out' }, '-=0.3');
+  });
+
+  // ── Cards stagger in: tao-cards, showcase-cards, team-cards ──
+  ['.tao-card', '.tl-cell', '.showcase-card', '.team-card', '.demo-card'].forEach(sel => {
+    ScrollTrigger.batch(sel, {
+      scroller: scroller,
+      start: 'top 85%',
+      batchMax: 6,
+      onEnter: (batch) => {
+        gsap.from(batch, {
+          opacity: 0, y: 40, duration: 0.6,
+          stagger: 0.1, ease: 'power2.out', overwrite: true
+        });
+      },
+      onLeaveBack: (batch) => {
+        gsap.set(batch, { opacity: 1, y: 0, overwrite: true });
+      }
+    });
+  });
+
+  // ── Stat numbers count up ──
+  document.querySelectorAll('.engine-stat .es-num, .dash-metric .dm-num').forEach(el => {
+    const raw = el.textContent.trim();
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (isNaN(num) || num === 0) return;
+
+    const suffix = raw.replace(/[0-9.,]/g, '');
+    const isDecimal = raw.includes('.');
+
+    ScrollTrigger.create({
+      trigger: el,
+      scroller: scroller,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.from(el, {
+          textContent: 0,
+          duration: 1.2,
+          ease: 'power1.out',
+          snap: { textContent: isDecimal ? 0.1 : 1 },
+          onUpdate: function() {
+            const v = parseFloat(gsap.getProperty(el, 'textContent')) || 0;
+            el.textContent = (isDecimal ? v.toFixed(1) : Math.round(v).toLocaleString()) + suffix;
+          }
+        });
+      }
+    });
+  });
+
+  // ── Section dividers: scale + fade ──
+  document.querySelectorAll('.section-divider').forEach(div => {
+    const label = div.querySelector('.section-label');
+    const desc = div.querySelector('.section-desc');
+    const num = div.querySelector('.section-num');
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: div.closest('.slide'),
+        scroller: scroller,
+        start: 'top 60%',
+        toggleActions: 'play none none reset'
+      }
+    });
+
+    if (num) tl.from(num, { opacity: 0, scale: 0.8, duration: 0.5, ease: 'back.out(1.4)' });
+    if (label) tl.from(label, { opacity: 0, y: 30, duration: 0.5, ease: 'power2.out' }, '-=0.2');
+    if (desc) tl.from(desc, { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' }, '-=0.2');
+  });
+
+  // ── Cover special: stagger all children ──
+  const cover = document.querySelector('.p00 .cover-frame');
+  if (cover) {
+    gsap.from(cover.children, {
+      opacity: 0, y: 40,
+      duration: 0.7, stagger: 0.15,
+      ease: 'power2.out', delay: 0.3
+    });
+  }
+
+  // ── Closing timeline entrance ──
+  const closingTL = document.querySelector('.closing-timeline');
+  if (closingTL) {
+    ScrollTrigger.create({
+      trigger: closingTL.closest('.slide'),
+      scroller: scroller,
+      start: 'top 60%',
+      once: true,
+      onEnter: () => {
+        gsap.from(closingTL.children, {
+          opacity: 0, x: -30,
+          duration: 0.4, stagger: 0.08,
+          ease: 'power2.out'
+        });
+        gsap.from('.closing-quote', { opacity: 0, y: 30, duration: 0.8, ease: 'power2.out', delay: 0.6 });
+        gsap.from('.closing-sub', { opacity: 0, y: 20, duration: 0.6, ease: 'power2.out', delay: 1 });
+      }
+    });
+  }
+
+  // Refresh after fonts load
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+</script>
+</body>
+</html>
